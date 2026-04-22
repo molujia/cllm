@@ -1,0 +1,37 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  travel                              fused_score=0.3847
+  #2  route                               fused_score=0.3226
+  #3  train                               fused_score=0.1850
+  #4  admin-travel                        fused_score=0.1531
+  #5  food                                fused_score=0.1531
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    travel                              ['cpu', 'latency-50', 'mem']  (CF_raw=0.9000)
+    route                               ['mem']  (CF_raw=0.3000)
+    train                               (no anomalous metrics)  (CF_raw=0.0000)
+    admin-travel                        ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    food                                ['latency-50', 'latency-90']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] ticket-office                   ['cpu']
+    [service] avatar                          ['mem']
+    [service] price                           ['latency-90']
+    [service] voucher                         ['mem']
+    [service] station-food                    ['cpu']
+    [service] user                            ['cpu']
+    [service] consign                         ['mem']
+    [service] execute                         ['mem']
+    [service] route-plan                      ['mem']
+    [service] preserve                        ['latency-50', 'mem']
+    [service] seat                            ['latency-50', 'latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

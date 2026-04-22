@@ -1,0 +1,29 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : misconfiguration   |   Fault type: target port misconfig
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  paymentservice                      fused_score=0.2962
+  #2  adservice                           fused_score=0.2613
+  #3  currencyservice                     fused_score=0.2579
+  #4  checkoutservice                     fused_score=0.1905
+  #5  tidb-tikv                           fused_score=0.0764
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=5.3992)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     ['pod_memory_working_set_bytes']  (CF_raw=5.3992)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     currencyservice-0               ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-1               ['pod_memory_working_set_bytes']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

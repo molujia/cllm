@@ -1,0 +1,33 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm latency
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4257
+  #2  checkoutservice                     fused_score=0.3740
+  #3  cartservice                         fused_score=0.2522
+  #4  emailservice                        fused_score=0.2205
+  #5  tidb-tikv                           fused_score=0.0834
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_network_transmit_packets', 'rrt', 'rrt_max']  (CF_raw=7.0202)
+    checkoutservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio']  (CF_raw=6.0564)
+    cartservice                         ['client_error', 'client_error_ratio', 'error', 'error_ratio']  (CF_raw=6.0564)
+    emailservice                        ['rrt', 'rrt_max']  (CF_raw=6.1635)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     emailservice-2                  ['rrt_max']
+    [pod]     emailservice-0                  ['rrt', 'rrt_max']
+    [pod]     currencyservice-2               ['pod_network_receive_packets']
+    [pod]     checkoutservice-1               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     cartservice-1                   ['client_error', 'error']
+    [pod]     adservice-0                     ['pod_network_transmit_packets', 'rrt', 'rrt_max']
+    [pod]     cartservice-0                   ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

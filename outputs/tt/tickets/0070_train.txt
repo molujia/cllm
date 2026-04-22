@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  train                               fused_score=0.4254
+  #2  auth                                fused_score=0.2477
+  #3  route                               fused_score=0.1854
+  #4  order                               fused_score=0.1686
+  #5  admin-travel                        fused_score=0.1531
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    train                               ['cpu', 'latency-90', 'mem']  (CF_raw=0.9000)
+    auth                                ['mem']  (CF_raw=0.3000)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+    order                               ['mem']  (CF_raw=0.3000)
+    admin-travel                        ['cpu', 'latency-50']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] admin-order                     ['mem']
+    [service] frontend                        ['latency-90']
+    [service] price                           ['mem']
+    [service] station-food                    ['mem']
+    [service] ticketinfo                      ['mem']
+    [service] preserve                        ['mem']
+    [service] seat                            ['latency-90', 'mem']
+    [service] cancel                          ['mem']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,30 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod kill
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  productcatalogservice               fused_score=0.3007
+  #2  adservice                           fused_score=0.2291
+  #3  checkoutservice                     fused_score=0.1343
+  #4  tidb-tikv                           fused_score=0.0723
+  #5  cartservice                         fused_score=0.0601
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    productcatalogservice               ['pod_processes', 'request', 'response', 'rrt']  (CF_raw=13.0412)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    cartservice                         ['request', 'response']  (CF_raw=0.4564)
+  Other anomalous entities:
+    [pod]     productcatalogservice-0         ['pod_processes', 'response']
+    [pod]     emailservice-0                  ['pod_network_receive_bytes']
+    [pod]     productcatalogservice-1         ['pod_processes']
+    [pod]     cartservice-2                   ['request', 'response']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

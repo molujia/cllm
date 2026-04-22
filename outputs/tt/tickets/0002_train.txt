@@ -1,0 +1,38 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  travel                              fused_score=0.9812
+  #2  train                               fused_score=0.9798
+  #3  admin-travel                        fused_score=0.6407
+  #4  order                               fused_score=0.6407
+  #5  seat                                fused_score=0.6407
+       [alpha=0.961 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    travel                              ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    train                               ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    admin-travel                        ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    order                               ['cpu', 'latency-90']  (CF_raw=0.6000)
+    seat                                ['latency-50', 'latency-90']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] frontend                        ['latency-90']
+    [service] basic                           ['latency-90']
+    [service] voucher                         ['cpu', 'mem']
+    [service] food                            ['latency-90']
+    [service] contacts                        ['latency-90']
+    [service] inside-payment                  ['mem']
+    [service] consign                         ['mem']
+    [service] notification                    ['mem']
+    [service] ticketinfo                      ['latency-90']
+    [service] preserve                        ['latency-50']
+    [service] security                        ['mem']
+    [service] rebook                          ['mem']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

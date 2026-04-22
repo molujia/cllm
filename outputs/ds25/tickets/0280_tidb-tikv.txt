@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : io fault   |   Fault type: io fault
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  currencyservice                     fused_score=0.2600
+  #2  redis-cart                          fused_score=0.2353
+  #3  emailservice                        fused_score=0.1867
+  #4  checkoutservice                     fused_score=0.1577
+  #5  adservice                           fused_score=0.1514
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    currencyservice                     ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=8.7986)
+    redis-cart                          ['pod_cpu_usage', 'pod_fs_writes_bytes', 'pod_memory_working_set_bytes', 'pod_processes']  (CF_raw=9.1838)
+    emailservice                        ['rrt', 'rrt_max']  (CF_raw=5.7409)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     currencyservice-0               ['rrt']
+    [pod]     currencyservice-2               ['pod_memory_working_set_bytes', 'rrt_max']
+    [pod]     emailservice-1                  ['rrt']
+    [pod]     redis-cart-0                    ['pod_cpu_usage', 'pod_fs_writes_bytes', 'pod_memory_working_set_bytes', 'pod_processes']
+    [pod]     tidb-tidb                       ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

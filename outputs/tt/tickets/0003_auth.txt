@@ -1,0 +1,33 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  auth                                fused_score=0.9422
+  #2  payment                             fused_score=0.9422
+  #3  assurance                           fused_score=0.4711
+  #4  config                              fused_score=0.4711
+  #5  contacts                            fused_score=0.4711
+       [alpha=0.942 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    auth                                ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    payment                             ['cpu', 'mem']  (CF_raw=0.6000)
+    assurance                           ['latency-50']  (CF_raw=0.3000)
+    config                              ['latency-90']  (CF_raw=0.3000)
+    contacts                            ['cpu']  (CF_raw=0.3000)
+  Other anomalous entities:
+    [service] route                           ['latency-90']
+    [service] frontend                        ['latency-90']
+    [service] voucher                         ['mem']
+    [service] station-food                    ['cpu']
+    [service] food                            ['cpu']
+    [service] ticketinfo                      ['latency-90']
+    [service] security                        ['cpu']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

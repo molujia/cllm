@@ -1,0 +1,30 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network corrupt
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4811
+  #2  frontend                            fused_score=0.1944
+  #3  checkoutservice                     fused_score=0.1392
+  #4  tidb-tikv                           fused_score=0.0878
+  #5  cartservice                         fused_score=0.0488
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error_ratio', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=8.9065)
+    frontend                            ['response', 'rrt_max']  (CF_raw=5.1031)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    cartservice                         (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     adservice-1                     ['client_error_ratio', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     frontend-0                      ['rrt_max']
+    [pod]     frontend-1                      ['response']
+    [pod]     frontend-2                      ['rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

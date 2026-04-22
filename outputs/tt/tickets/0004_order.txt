@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  order                               fused_score=0.9239
+  #2  travel                              fused_score=0.7057
+  #3  config                              fused_score=0.4619
+  #4  food                                fused_score=0.4619
+  #5  frontend                            fused_score=0.4619
+       [alpha=0.924 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    order                               ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    travel                              ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    config                              ['cpu', 'mem']  (CF_raw=0.6000)
+    food                                ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    frontend                            ['latency-50', 'latency-90']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] station                         ['cpu']
+    [service] basic                           ['latency-90']
+    [service] price                           ['mem']
+    [service] auth                            ['mem']
+    [service] station-food                    ['latency-90', 'mem']
+    [service] inside-payment                  ['latency-90']
+    [service] ticketinfo                      ['latency-90']
+    [service] admin-basic-info                ['latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

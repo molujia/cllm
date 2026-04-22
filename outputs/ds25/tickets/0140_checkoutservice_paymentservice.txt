@@ -1,0 +1,54 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3037
+  #2  frontend                            fused_score=0.2807
+  #3  paymentservice                      fused_score=0.1809
+  #4  adservice                           fused_score=0.1578
+  #5  tidb-tikv                           fused_score=0.1258
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'rrt', 'rrt_max', 'timeout']  (CF_raw=8.1234)
+    frontend                            ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio', 'timeout']  (CF_raw=16.8283)
+    paymentservice                      ['pod_memory_working_set_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'timeout']  (CF_raw=10.1428)
+    adservice                           ['client_error', 'error', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=7.1353)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] redis-cart                      ['request', 'response']
+    [service] recommendationservice           ['request', 'response']
+    [service] productcatalogservice           ['request', 'response']
+    [service] currencyservice                 ['request', 'response']
+    [service] cartservice                     ['request', 'response']
+    [service] emailservice                    ['request', 'response']
+    [pod]     shippingservice-2               ['request', 'response']
+    [pod]     shippingservice-0               ['request', 'response']
+    [pod]     redis-cart-0                    ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     productcatalogservice-2         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     productcatalogservice-0         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes', 'request', 'response', 'rrt', 'rrt_max']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes', 'request', 'response', 'rrt', 'rrt_max']
+    [pod]     frontend-2                      ['error', 'error_ratio', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     frontend-1                      ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio', 'timeout']
+    [pod]     frontend-0                      ['error', 'error_ratio', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio', 'timeout']
+    [pod]     emailservice-0                  ['request', 'response']
+    [pod]     cartservice-1                   ['pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     cartservice-0                   ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes']
+    [pod]     adservice-0                     ['client_error', 'error', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     recommendationservice-1         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'timeout']
+    [pod]     emailservice-2                  ['pod_network_receive_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     emailservice-1                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     checkoutservice-2               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'rrt', 'rrt_max', 'timeout']
+    [pod]     cartservice-2                   ['request', 'response']
+    [pod]     tidb-tidb                       ['memory_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

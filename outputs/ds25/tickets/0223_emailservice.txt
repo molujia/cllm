@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3339
+  #2  emailservice                        fused_score=0.2874
+  #3  checkoutservice                     fused_score=0.1134
+  #4  paymentservice                      fused_score=0.1047
+  #5  tidb-tikv                           fused_score=0.0952
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['rrt', 'rrt_max']  (CF_raw=5.9348)
+    emailservice                        ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']  (CF_raw=12.6190)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=2.9035)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     emailservice-1                  ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     adservice-2                     ['rrt', 'rrt_max']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes']
+    [pod]     emailservice-2                  ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     adservice-1                     ['rrt', 'rrt_max']
+    [pod]     frontend-2                      ['pod_network_transmit_packets']
+    [pod]     emailservice-0                  ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     tidb-tidb                       ['cpu_usage', 'duration_99th']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

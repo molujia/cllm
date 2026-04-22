@@ -1,0 +1,41 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  recommendationservice               fused_score=0.2781
+  #2  frontend                            fused_score=0.1930
+  #3  adservice                           fused_score=0.1547
+  #4  tidb-tikv                           fused_score=0.1489
+  #5  paymentservice                      fused_score=0.1474
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    recommendationservice               ['pod_cpu_usage', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'pod_processes', 'rrt', 'rrt_max']  (CF_raw=12.3657)
+    frontend                            ['pod_cpu_usage', 'request', 'response', 'rrt_max']  (CF_raw=6.2210)
+    adservice                           ['request', 'response']  (CF_raw=0.3607)
+    tidb-tikv                           ['cpu_usage']  (CF_raw=3.1956)
+    paymentservice                      ['pod_cpu_usage', 'pod_memory_working_set_bytes']  (CF_raw=5.8538)
+  Other anomalous entities:
+    [service] emailservice                    ['rrt']
+    [service] currencyservice                 ['request', 'response']
+    [pod]     emailservice-1                  ['rrt']
+    [pod]     cartservice-1                   ['response']
+    [pod]     frontend-1                      ['request', 'response', 'rrt_max']
+    [pod]     currencyservice-1               ['response']
+    [pod]     recommendationservice-2         ['pod_cpu_usage', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     paymentservice-2                ['pod_cpu_usage', 'pod_memory_working_set_bytes']
+    [pod]     frontend-2                      ['pod_cpu_usage', 'request', 'response']
+    [pod]     frontend-0                      ['request', 'response']
+    [pod]     emailservice-2                  ['rrt', 'rrt_max']
+    [pod]     adservice-1                     ['request', 'response']
+    [pod]     recommendationservice-0         ['pod_cpu_usage', 'pod_processes']
+    [pod]     recommendationservice-1         ['pod_cpu_usage', 'pod_processes']
+    [pod]     tidb-tikv                       ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

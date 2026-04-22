@@ -1,0 +1,49 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod kill
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  cartservice                         fused_score=0.8901
+  #2  frontend                            fused_score=0.7772
+  #3  productcatalogservice               fused_score=0.7460
+  #4  checkoutservice                     fused_score=0.4820
+  #5  currencyservice                     fused_score=0.4155
+       [alpha=0.889 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    cartservice                         ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio']  (CF_raw=15.5997)
+    frontend                            ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio']  (CF_raw=13.0745)
+    productcatalogservice               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']  (CF_raw=13.0745)
+    checkoutservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'rrt', 'rrt_max']  (CF_raw=8.2360)
+    currencyservice                     ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']  (CF_raw=6.7243)
+  Other anomalous entities:
+    [service] shippingservice                 ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [service] redis-cart                      ['error', 'error_ratio', 'request', 'response', 'server_error', 'server_error_ratio']
+    [service] recommendationservice           ['request', 'response']
+    [service] adservice                       ['request', 'response', 'rrt']
+    [pod]     shippingservice-2               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_network_transmit_bytes', 'rrt']
+    [pod]     shippingservice-1               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     recommendationservice-2         ['pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     productcatalogservice-1         ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     frontend-1                      ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     currencyservice-1               ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     shippingservice-0               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     redis-cart-0                    ['error', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'server_error', 'server_error_ratio']
+    [pod]     productcatalogservice-2         ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     productcatalogservice-0         ['client_error_ratio', 'error_ratio', 'rrt']
+    [pod]     frontend-2                      ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     checkoutservice-2               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'rrt', 'rrt_max']
+    [pod]     cartservice-2                   ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     cartservice-0                   ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     frontend-0                      ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     currencyservice-0               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes']
+    [pod]     adservice-0                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     tidb-tikv                       ['read_mbps']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

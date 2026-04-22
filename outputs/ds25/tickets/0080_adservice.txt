@@ -1,0 +1,40 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm cpu
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4443
+  #2  checkoutservice                     fused_score=0.1538
+  #3  currencyservice                     fused_score=0.1495
+  #4  cartservice                         fused_score=0.1448
+  #5  tidb-tikv                           fused_score=0.0859
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_network_transmit_packets', 'rrt', 'rrt_max']  (CF_raw=14.8136)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     ['rrt', 'rrt_max']  (CF_raw=5.1031)
+    cartservice                         ['pod_cpu_usage', 'timeout']  (CF_raw=5.1671)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] redis-cart                      ['timeout']
+    [service] productcatalogservice           ['rrt']
+    [pod]     redis-cart-0                    ['timeout']
+    [pod]     productcatalogservice-0         ['rrt']
+    [pod]     currencyservice-2               ['rrt', 'rrt_max']
+    [pod]     cartservice-1                   ['pod_cpu_usage']
+    [pod]     cartservice-0                   ['timeout']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     adservice-1                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     adservice-0                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_network_transmit_packets', 'rrt', 'rrt_max']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-0               ['rrt_max']
+    [pod]     tidb-tidb                       ['duration_99th']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

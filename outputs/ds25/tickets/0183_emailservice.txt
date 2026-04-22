@@ -1,0 +1,27 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  emailservice                        fused_score=0.2912
+  #2  adservice                           fused_score=0.2362
+  #3  checkoutservice                     fused_score=0.1517
+  #4  tidb-tikv                           fused_score=0.1357
+  #5  cartservice                         fused_score=0.0372
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    emailservice                        ['pod_memory_working_set_bytes', 'pod_processes', 'request', 'response']  (CF_raw=16.2411)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    cartservice                         (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     emailservice-2                  ['pod_memory_working_set_bytes', 'pod_processes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

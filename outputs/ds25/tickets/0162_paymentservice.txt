@@ -1,0 +1,37 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3019
+  #2  paymentservice                      fused_score=0.2862
+  #3  shippingservice                     fused_score=0.1483
+  #4  checkoutservice                     fused_score=0.1145
+  #5  cartservice                         fused_score=0.1116
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_network_receive_packets', 'rrt']  (CF_raw=3.3438)
+    paymentservice                      ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']  (CF_raw=10.9646)
+    shippingservice                     ['rrt', 'rrt_max']  (CF_raw=5.2751)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    cartservice                         ['rrt']  (CF_raw=2.6013)
+  Other anomalous entities:
+    [service] redis-cart                      ['rrt']
+    [pod]     adservice-1                     ['pod_network_receive_packets']
+    [pod]     adservice-2                     ['rrt']
+    [pod]     cartservice-0                   ['rrt']
+    [pod]     currencyservice-1               ['pod_memory_working_set_bytes']
+    [pod]     emailservice-0                  ['rrt']
+    [pod]     paymentservice-0                ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     paymentservice-1                ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     paymentservice-2                ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     redis-cart-0                    ['pod_processes', 'rrt']
+    [pod]     shippingservice-0               ['rrt', 'rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

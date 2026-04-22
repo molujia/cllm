@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm exception
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4639
+  #2  checkoutservice                     fused_score=0.2399
+  #3  cartservice                         fused_score=0.1815
+  #4  shippingservice                     fused_score=0.1675
+  #5  tidb-tikv                           fused_score=0.0907
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']  (CF_raw=6.9241)
+    checkoutservice                     ['client_error', 'error']  (CF_raw=3.6174)
+    cartservice                         ['pod_network_transmit_bytes', 'timeout']  (CF_raw=3.4089)
+    shippingservice                     ['rrt_max']  (CF_raw=3.7917)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     cartservice-1                   ['pod_network_transmit_bytes']
+    [pod]     adservice-0                     ['pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     shippingservice-0               ['rrt_max']
+    [pod]     checkoutservice-2               ['client_error', 'error']
+    [pod]     cartservice-2                   ['timeout']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

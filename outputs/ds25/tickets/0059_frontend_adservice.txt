@@ -1,0 +1,35 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3356
+  #2  frontend                            fused_score=0.2135
+  #3  checkoutservice                     fused_score=0.2070
+  #4  shippingservice                     fused_score=0.1840
+  #5  productcatalogservice               fused_score=0.1667
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=8.9603)
+    frontend                            ['request', 'response', 'rrt', 'rrt_max']  (CF_raw=5.8031)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['pod_memory_working_set_bytes', 'request', 'response', 'rrt']  (CF_raw=5.8031)
+    productcatalogservice               ['rrt', 'rrt_max']  (CF_raw=5.4314)
+  Other anomalous entities:
+    [pod]     redis-cart-0                    ['pod_memory_working_set_bytes']
+    [pod]     productcatalogservice-1         ['rrt', 'rrt_max']
+    [pod]     frontend-0                      ['request', 'response', 'rrt', 'rrt_max']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     shippingservice-2               ['pod_memory_working_set_bytes', 'request', 'response']
+    [pod]     shippingservice-1               ['rrt']
+    [pod]     frontend-1                      ['response']
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes']
+    [pod]     tidb-tikv                       ['memory_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,44 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : misconfiguration   |   Fault type: target port misconfig
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  shippingservice                     fused_score=0.2943
+  #2  checkoutservice                     fused_score=0.2101
+  #3  frontend                            fused_score=0.1945
+  #4  currencyservice                     fused_score=0.1427
+  #5  tidb-tikv                           fused_score=0.0983
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    shippingservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'request', 'response', 'rrt']  (CF_raw=10.5883)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            ['error', 'error_ratio', 'pod_network_transmit_bytes', 'server_error', 'server_error_ratio']  (CF_raw=7.0062)
+    currencyservice                     ['pod_memory_working_set_bytes', 'request', 'response']  (CF_raw=3.6444)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] emailservice                    ['request', 'response']
+    [service] paymentservice                  ['request', 'response']
+    [service] productcatalogservice           ['request', 'response']
+    [service] recommendationservice           ['request', 'response']
+    [pod]     currencyservice-1               ['request', 'response']
+    [pod]     currencyservice-2               ['pod_memory_working_set_bytes']
+    [pod]     emailservice-1                  ['request', 'response']
+    [pod]     emailservice-2                  ['request', 'response']
+    [pod]     frontend-1                      ['error', 'error_ratio', 'server_error', 'server_error_ratio']
+    [pod]     frontend-2                      ['error', 'error_ratio', 'server_error', 'server_error_ratio']
+    [pod]     paymentservice-0                ['request', 'response']
+    [pod]     productcatalogservice-1         ['request', 'response']
+    [pod]     recommendationservice-2         ['request', 'response']
+    [pod]     redis-cart-0                    ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     shippingservice-0               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     shippingservice-1               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     shippingservice-2               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     frontend-0                      ['pod_network_transmit_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

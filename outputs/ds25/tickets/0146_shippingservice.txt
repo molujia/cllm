@@ -1,0 +1,30 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod kill
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  tidb-tikv                           fused_score=0.3998
+  #2  adservice                           fused_score=0.2508
+  #3  paymentservice                      fused_score=0.1390
+  #4  checkoutservice                     fused_score=0.1320
+  #5  currencyservice                     fused_score=0.0906
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    tidb-tikv                           ['cpu_usage', 'memory_usage', 'read_mbps', 'snapshot_apply_count']  (CF_raw=10.1276)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=3.8470)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     ['timeout']  (CF_raw=2.9150)
+  Other anomalous entities:
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-1               ['timeout']
+    [pod]     tidb-tidb                       ['duration_99th']
+    [pod]     tidb-tikv                       ['cpu_usage', 'memory_usage', 'read_mbps', 'snapshot_apply_count']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

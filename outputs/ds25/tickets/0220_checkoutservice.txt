@@ -1,0 +1,30 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3860
+  #2  adservice                           fused_score=0.2128
+  #3  paymentservice                      fused_score=0.1914
+  #4  cartservice                         fused_score=0.1414
+  #5  tidb-tikv                           fused_score=0.0931
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'pod_processes']  (CF_raw=7.0596)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=4.6011)
+    cartservice                         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets']  (CF_raw=2.6954)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     checkoutservice-1               ['pod_processes']
+    [pod]     checkoutservice-0               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     cartservice-2                   ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,35 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4089
+  #2  productcatalogservice               fused_score=0.1442
+  #3  tidb-tikv                           fused_score=0.1344
+  #4  shippingservice                     fused_score=0.1317
+  #5  adservice                           fused_score=0.1254
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=8.6440)
+    productcatalogservice               ['pod_memory_working_set_bytes']  (CF_raw=3.8389)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=3.3451)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] emailservice                    ['request', 'response']
+    [service] paymentservice                  ['request', 'response']
+    [pod]     cartservice-1                   ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets']
+    [pod]     checkoutservice-1               ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     frontend-0                      ['pod_network_transmit_bytes']
+    [pod]     productcatalogservice-0         ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-0               ['request', 'response']
+    [pod]     shippingservice-1               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     shippingservice-2               ['pod_network_transmit_bytes', 'request', 'response']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

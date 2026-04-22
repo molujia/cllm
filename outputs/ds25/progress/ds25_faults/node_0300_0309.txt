@@ -1,0 +1,37 @@
+========================================================================
+  CLLM v4 Node Report [ds25_faults]  Cases 300–309
+========================================================================
+
+------------------------------------------------------------------------
+  CF-CBN (this node)
+------------------------------------------------------------------------
+  Top-1 :    5/10  = 50.0%
+  Top-3 :    5/10  = 50.0%
+  Top-5 :    6/10  = 60.0%
+  WF-A triggered : 0/10
+  WF-B triggered : 0/10
+
+------------------------------------------------------------------------
+  Cumulative (case 0 → present)
+------------------------------------------------------------------------
+  Top-1 :  162/310  = 52.3%
+  Top-3 :  244/310  = 78.7%
+  Top-5 :  262/310  = 84.5%
+
+------------------------------------------------------------------------
+  Per-Case Detail
+------------------------------------------------------------------------
+     #   Sym   Rank   LLM  GT (all roots)                  Pred
+  ──────────────────────────────────────────────────────────────────────
+   300  [OK]      1  --    shippingservice                 shippingservice
+   301  [NO]      9  --    tidb-tikv                       frontend
+   302  [NO]      6  --    adservice                       checkoutservice
+   303  [OK]      1  --    frontend, productcatalogservic  frontend
+   304  [NO]      8  --    cartservice                     frontend
+   305  [NO]      7  --    recommendationservice           frontend
+   306  [OK]      1  --    checkoutservice, productcatalo  checkoutservice
+   307  [T5]      5  --    currencyservice                 frontend
+   308  [OK]      1  --    checkoutservice                 checkoutservice
+   309  [OK]      1  --    frontend, recommendationservic  frontend
+
+========================================================================

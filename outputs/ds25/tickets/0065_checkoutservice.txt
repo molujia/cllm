@@ -1,0 +1,46 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : erroneous change   |   Fault type: code error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3483
+  #2  frontend                            fused_score=0.3088
+  #3  cartservice                         fused_score=0.2092
+  #4  shippingservice                     fused_score=0.1901
+  #5  recommendationservice               fused_score=0.1847
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_cpu_usage', 'request', 'response']  (CF_raw=3.6553)
+    frontend                            ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max']  (CF_raw=8.8373)
+    cartservice                         ['client_error', 'error', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=5.4065)
+    shippingservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'request', 'response']  (CF_raw=5.7677)
+    recommendationservice               ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=6.0435)
+  Other anomalous entities:
+    [service] adservice                       ['request', 'response']
+    [service] currencyservice                 ['request', 'response']
+    [service] productcatalogservice           ['request', 'response']
+    [service] redis-cart                      ['request', 'response']
+    [pod]     adservice-1                     ['request', 'response']
+    [pod]     cartservice-0                   ['request', 'response']
+    [pod]     cartservice-1                   ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     cartservice-2                   ['client_error', 'error', 'request', 'response']
+    [pod]     checkoutservice-2               ['pod_cpu_usage']
+    [pod]     currencyservice-2               ['request', 'response', 'rrt']
+    [pod]     frontend-0                      ['request', 'response', 'rrt_max']
+    [pod]     frontend-1                      ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max']
+    [pod]     frontend-2                      ['rrt_max']
+    [pod]     productcatalogservice-0         ['pod_network_receive_packets', 'pod_network_transmit_bytes', 'response']
+    [pod]     productcatalogservice-1         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     productcatalogservice-2         ['request', 'response']
+    [pod]     recommendationservice-0         ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     redis-cart-0                    ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     shippingservice-1               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     shippingservice-2               ['request', 'response']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

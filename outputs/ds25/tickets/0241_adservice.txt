@@ -1,0 +1,38 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm latency
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4027
+  #2  cartservice                         fused_score=0.1822
+  #3  productcatalogservice               fused_score=0.1763
+  #4  frontend                            fused_score=0.1560
+  #5  checkoutservice                     fused_score=0.1278
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'error', 'pod_network_transmit_packets', 'rrt', 'rrt_max']  (CF_raw=10.6434)
+    cartservice                         ['pod_cpu_usage', 'pod_network_transmit_bytes', 'request', 'response']  (CF_raw=4.7626)
+    productcatalogservice               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max']  (CF_raw=6.1284)
+    frontend                            ['request', 'response', 'rrt']  (CF_raw=3.4750)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] redis-cart                      ['request', 'response']
+    [service] recommendationservice           ['request', 'response']
+    [pod]     redis-cart-0                    ['request', 'response']
+    [pod]     productcatalogservice-2         ['rrt_max']
+    [pod]     productcatalogservice-0         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     frontend-2                      ['rrt']
+    [pod]     frontend-1                      ['rrt']
+    [pod]     frontend-0                      ['rrt']
+    [pod]     cartservice-1                   ['pod_cpu_usage']
+    [pod]     cartservice-0                   ['pod_network_transmit_bytes', 'request', 'response']
+    [pod]     adservice-0                     ['client_error', 'error', 'pod_network_transmit_packets', 'rrt', 'rrt_max']
+    [pod]     recommendationservice-1         ['request', 'response']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

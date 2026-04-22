@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4621
+  #2  adservice                           fused_score=0.1678
+  #3  tidb-tikv                           fused_score=0.1261
+  #4  cartservice                         fused_score=0.0475
+  #5  frontend                            fused_score=0.0413
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'pod_processes']  (CF_raw=24.4931)
+    adservice                           ['pod_fs_writes_bytes']  (CF_raw=0.3000)
+    tidb-tikv                           ['write_wal_mbps']  (CF_raw=0.3000)
+    cartservice                         (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     adservice-2                     ['pod_fs_writes_bytes']
+    [pod]     checkoutservice-0               ['pod_processes']
+    [pod]     checkoutservice-1               ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'pod_processes']
+    [pod]     checkoutservice-2               ['pod_processes']
+    [pod]     tidb-tikv                       ['write_wal_mbps']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

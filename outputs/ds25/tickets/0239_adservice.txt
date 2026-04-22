@@ -1,0 +1,32 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod kill
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4251
+  #2  paymentservice                      fused_score=0.2155
+  #3  checkoutservice                     fused_score=0.1418
+  #4  shippingservice                     fused_score=0.1348
+  #5  currencyservice                     fused_score=0.0866
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_processes', 'rrt']  (CF_raw=11.4887)
+    paymentservice                      ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=8.3854)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'rrt']  (CF_raw=5.1127)
+    currencyservice                     ['request', 'response', 'rrt_max']  (CF_raw=3.0706)
+  Other anomalous entities:
+    [pod]     emailservice-1                  ['rrt_max']
+    [pod]     currencyservice-0               ['request', 'response', 'rrt_max']
+    [pod]     adservice-1                     ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_processes', 'rrt']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-0               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'rrt']
+    [pod]     paymentservice-2                ['rrt']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

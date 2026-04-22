@@ -1,0 +1,39 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  route                               fused_score=0.3214
+  #2  admin-basic-info                    fused_score=0.2297
+  #3  frontend                            fused_score=0.2297
+  #4  train                               fused_score=0.2030
+  #5  travel                              fused_score=0.1699
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    route                               ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    admin-basic-info                    ['cpu', 'error', 'latency-90']  (CF_raw=3.6853)
+    frontend                            ['error', 'latency-50', 'latency-90']  (CF_raw=3.6853)
+    train                               ['mem']  (CF_raw=0.3000)
+    travel                              ['latency-50', 'latency-90']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] order                           ['latency-90']
+    [service] basic                           ['latency-90']
+    [service] consign-price                   ['latency-50', 'latency-90']
+    [service] auth                            ['mem']
+    [service] assurance                       ['latency-90']
+    [service] station-food                    ['cpu', 'latency-90', 'mem']
+    [service] food                            ['cpu', 'latency-50', 'latency-90']
+    [service] consign                         ['latency-50', 'latency-90']
+    [service] route-plan                      ['cpu']
+    [service] ticketinfo                      ['latency-90']
+    [service] seat                            ['mem']
+    [service] config                          ['cpu', 'latency-90']
+    [service] admin-travel                    ['latency-50', 'latency-90', 'mem']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

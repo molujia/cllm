@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : io fault   |   Fault type: io fault
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  tidb-tikv                           fused_score=0.3287
+  #2  adservice                           fused_score=0.3141
+  #3  cartservice                         fused_score=0.3066
+  #4  checkoutservice                     fused_score=0.1320
+  #5  frontend                            fused_score=0.0795
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    tidb-tikv                           ['cpu_usage', 'raft_apply_wait']  (CF_raw=5.0920)
+    adservice                           ['pod_cpu_usage']  (CF_raw=4.7920)
+    cartservice                         ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_transmit_packets']  (CF_raw=6.3619)
+    checkoutservice                     ['request', 'response']  (CF_raw=0.4033)
+    frontend                            (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] emailservice                    ['request', 'response']
+    [service] paymentservice                  ['request', 'response']
+    [pod]     adservice-0                     ['pod_cpu_usage']
+    [pod]     cartservice-1                   ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_transmit_packets']
+    [pod]     checkoutservice-0               ['request', 'response']
+    [pod]     currencyservice-2               ['response']
+    [pod]     emailservice-2                  ['request', 'response']
+    [pod]     paymentservice-0                ['request', 'response']
+    [pod]     tidb-tidb                       ['connection_count', 'duration_avg']
+    [pod]     tidb-tikv                       ['cpu_usage', 'raft_apply_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

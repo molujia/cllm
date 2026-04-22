@@ -1,0 +1,353 @@
+========================================================================
+  CLLM v4 — Final Answer
+========================================================================
+
+  Total: 318   Evaluated: 318   Skipped: 0
+
+------------------------------------------------------------------------
+  CF-CBN Hit Rate
+------------------------------------------------------------------------
+  Top-1 :  166/318  = 52.20%
+  Top-3 :  249/318  = 78.30%
+  Top-5 :  270/318  = 84.91%
+
+------------------------------------------------------------------------
+  LLM Workflows
+------------------------------------------------------------------------
+  WorkflowA :    0/318 = 0.00%
+  WorkflowB :    0/318 = 0.00%
+
+------------------------------------------------------------------------
+  Timing
+------------------------------------------------------------------------
+  CF-CBN  avg : 2.11 ms/case   total = 0.67 s
+  LLM     avg : 0.000 s/case   total = 0.00 s
+  Overall avg : 0.033 s/case   total = 10.49 s
+
+------------------------------------------------------------------------
+  Per-Case Detail
+------------------------------------------------------------------------
+     #   Sym   Rank   LLM  GT (all roots)                  Pred
+  ──────────────────────────────────────────────────────────────────────
+     0  [OK]      1  --    adservice                       adservice
+     1  [NO]     13  --    tidb-tidb                       frontend
+     2  [OK]      1  --    frontend, currencyservice       currencyservice
+     3  [T5]      4  --    tidb-tikv                       paymentservice
+     4  [NO]      8  --    emailservice                    cartservice
+     5  [OK]      1  --    checkoutservice                 checkoutservice
+     6  [OK]      1  --    cartservice                     cartservice
+     7  [T3]      2  --    cartservice, redis-cart         frontend
+     8  [T5]      4  --    tidb-tikv                       adservice
+     9  [T3]      3  --    tidb-tikv                       redis-cart
+    10  [OK]      1  --    frontend, currencyservice       frontend
+    11  [NO]     10  --    adservice                       checkoutservice
+    12  [T5]      5  --    adservice                       shippingservice
+    13  [OK]      1  --    currencyservice                 currencyservice
+    14  [T3]      3  --    checkoutservice                 currencyservice
+    15  [OK]      1  --    checkoutservice, shippingservi  shippingservice
+    16  [T3]      2  --    checkoutservice                 frontend
+    17  [T3]      2  --    checkoutservice                 currencyservice
+    18  [OK]      1  --    paymentservice                  paymentservice
+    19  [OK]      1  --    shippingservice                 shippingservice
+    20  [OK]      1  --    checkoutservice                 checkoutservice
+    21  [NO]     14  --    tidb-tikv                       checkoutservice
+    22  [T3]      2  --    tidb-tikv                       shippingservice
+    23  [NO]      7  --    tidb-tikv                       productcatalogservice
+    24  [OK]      1  --    checkoutservice, emailservice   emailservice
+    25  [OK]      1  --    adservice                       adservice
+    26  [T5]      5  --    shippingservice                 frontend
+    27  [OK]      1  --    frontend, productcatalogservic  productcatalogservice
+    28  [NO]     12  --    tidb-tikv                       productcatalogservice
+    29  [NO]     10  --    cartservice                     currencyservice
+    30  [OK]      1  --    checkoutservice, cartservice    checkoutservice
+    31  [T3]      2  --    paymentservice                  checkoutservice
+    32  [OK]      1  --    tidb-tikv                       tidb-tikv
+    33  [OK]      1  --    checkoutservice                 checkoutservice
+    34  [NO]      8  --    recommendationservice           adservice
+    35  [OK]      1  --    cartservice                     cartservice
+    36  [T3]      2  --    paymentservice                  adservice
+    37  [T3]      3  --    emailservice                    paymentservice
+    38  [OK]      1  --    frontend, checkoutservice       frontend
+    39  [OK]      1  --    checkoutservice                 checkoutservice
+    40  [OK]      1  --    checkoutservice, paymentservic  checkoutservice
+    41  [T3]      3  --    shippingservice                 checkoutservice
+    42  [OK]      1  --    adservice                       adservice
+    43  [OK]      1  --    currencyservice                 currencyservice
+    44  [T5]      5  --    adservice                       emailservice
+    45  [NO]      6  --    checkoutservice                 shippingservice
+    46  [T3]      2  --    checkoutservice                 adservice
+    47  [OK]      1  --    checkoutservice, currencyservi  checkoutservice
+    48  [OK]      1  --    checkoutservice                 checkoutservice
+    49  [T3]      3  --    recommendationservice, product  checkoutservice
+    50  [OK]      1  --    checkoutservice                 checkoutservice
+    51  [OK]      1  --    adservice                       adservice
+    52  [T3]      2  --    frontend, recommendationservic  checkoutservice
+    53  [OK]      1  --    paymentservice                  paymentservice
+    54  [OK]      1  --    checkoutservice, currencyservi  checkoutservice
+    55  [OK]      1  --    adservice                       adservice
+    56  [T3]      3  --    paymentservice                  checkoutservice
+    57  [T3]      3  --    cartservice                     checkoutservice
+    58  [NO]     14  --    tidb-tidb                       checkoutservice
+    59  [OK]      1  --    frontend, adservice             adservice
+    60  [NO]     10  --    tidb-tikv                       checkoutservice
+    61  [OK]      1  --    adservice                       adservice
+    62  [OK]      1  --    tidb-tikv                       tidb-tikv
+    63  [OK]      1  --    tidb-tikv                       tidb-tikv
+    64  [T3]      2  --    adservice                       checkoutservice
+    65  [OK]      1  --    checkoutservice                 checkoutservice
+    66  [NO]      6  --    tidb-tikv                       checkoutservice
+    67  [T3]      3  --    cartservice                     checkoutservice
+    68  [T3]      2  --    frontend, adservice             cartservice
+    69  [OK]      1  --    productcatalogservice           productcatalogservice
+    70  [NO]     11  --    shippingservice                 checkoutservice
+    71  [T3]      3  --    currencyservice                 frontend
+    72  [T3]      2  --    recommendationservice, product  checkoutservice
+    73  [T3]      2  --    cartservice                     checkoutservice
+    74  [OK]      1  --    tidb-tikv                       tidb-tikv
+    75  [T3]      3  --    productcatalogservice           frontend
+    76  [T3]      3  --    cartservice, redis-cart         frontend
+    77  [OK]      1  --    checkoutservice                 checkoutservice
+    78  [T3]      2  --    checkoutservice                 adservice
+    79  [OK]      1  --    tidb-tikv                       tidb-tikv
+    80  [OK]      1  --    adservice                       adservice
+    81  [T3]      2  --    recommendationservice, product  frontend
+    82  [OK]      1  --    adservice                       adservice
+    83  [T3]      2  --    currencyservice                 frontend
+    84  [OK]      1  --    tidb-tikv                       tidb-tikv
+    85  [OK]      1  --    currencyservice                 currencyservice
+    86  [NO]     14  --    tidb-pd                         frontend
+    87  [T3]      2  --    adservice                       emailservice
+    88  [OK]      1  --    productcatalogservice           productcatalogservice
+    89  [OK]      1  --    checkoutservice, emailservice   checkoutservice
+    90  [OK]      1  --    adservice                       adservice
+    91  [OK]      1  --    adservice                       adservice
+    92  [OK]      1  --    checkoutservice                 checkoutservice
+    93  [T3]      3  --    adservice                       paymentservice
+    94  [OK]      1  --    adservice                       adservice
+    95  [OK]      1  --    adservice                       adservice
+    96  [T3]      2  --    checkoutservice, shippingservi  adservice
+    97  [OK]      1  --    tidb-tikv                       tidb-tikv
+    98  [OK]      1  --    adservice                       adservice
+    99  [T3]      2  --    productcatalogservice           checkoutservice
+   100  [OK]      1  --    currencyservice                 currencyservice
+   101  [T3]      2  --    checkoutservice                 adservice
+   102  [T5]      5  --    adservice                       tidb-tikv
+   103  [NO]      8  --    tidb-tikv                       checkoutservice
+   104  [OK]      1  --    checkoutservice, paymentservic  checkoutservice
+   105  [T3]      2  --    cartservice, redis-cart         frontend
+   106  [NO]     13  --    tidb-tidb                       productcatalogservice
+   107  [T3]      3  --    cartservice, redis-cart         frontend
+   108  [T3]      2  --    productcatalogservice           checkoutservice
+   109  [NO]      6  --    tidb-tikv                       checkoutservice
+   110  [OK]      1  --    checkoutservice, shippingservi  checkoutservice
+   111  [OK]      1  --    shippingservice                 shippingservice
+   112  [OK]      1  --    shippingservice                 shippingservice
+   113  [OK]      1  --    adservice                       adservice
+   114  [OK]      1  --    productcatalogservice           productcatalogservice
+   115  [T3]      3  --    tidb-tikv                       adservice
+   116  [T5]      5  --    tidb-tikv                       adservice
+   117  [T3]      2  --    adservice                       paymentservice
+   118  [NO]      6  --    tidb-tikv                       checkoutservice
+   119  [OK]      1  --    adservice                       adservice
+   120  [T3]      2  --    adservice                       currencyservice
+   121  [T3]      2  --    frontend, productcatalogservic  checkoutservice
+   122  [T3]      3  --    adservice                       cartservice
+   123  [OK]      1  --    adservice                       adservice
+   124  [OK]      1  --    checkoutservice, paymentservic  checkoutservice
+   125  [NO]      8  --    tidb-tikv                       checkoutservice
+   126  [OK]      1  --    checkoutservice                 checkoutservice
+   127  [OK]      1  --    frontend, cartservice           cartservice
+   128  [T5]      4  --    checkoutservice                 adservice
+   129  [T3]      3  --    tidb-tikv                       adservice
+   130  [OK]      1  --    adservice                       adservice
+   131  [OK]      1  --    adservice                       adservice
+   132  [OK]      1  --    adservice                       adservice
+   133  [OK]      1  --    recommendationservice           recommendationservice
+   134  [NO]     12  --    recommendationservice           checkoutservice
+   135  [NO]     13  --    emailservice                    adservice
+   136  [OK]      1  --    frontend, cartservice           frontend
+   137  [OK]      1  --    adservice                       adservice
+   138  [NO]     13  --    tidb-tidb                       frontend
+   139  [NO]      9  --    emailservice                    paymentservice
+   140  [OK]      1  --    checkoutservice, paymentservic  checkoutservice
+   141  [T3]      2  --    adservice                       productcatalogservice
+   142  [OK]      1  --    checkoutservice, paymentservic  checkoutservice
+   143  [OK]      1  --    shippingservice                 shippingservice
+   144  [OK]      1  --    frontend, productcatalogservic  productcatalogservice
+   145  [T3]      2  --    tidb-tikv                       shippingservice
+   146  [NO]     10  --    shippingservice                 tidb-tikv
+   147  [OK]      1  --    checkoutservice, cartservice    checkoutservice
+   148  [T5]      5  --    tidb-tikv                       productcatalogservice
+   149  [OK]      1  --    recommendationservice           recommendationservice
+   150  [OK]      1  --    frontend, recommendationservic  frontend
+   151  [T3]      3  --    adservice                       checkoutservice
+   152  [T3]      2  --    frontend                        cartservice
+   153  [T3]      3  --    adservice                       checkoutservice
+   154  [OK]      1  --    productcatalogservice           productcatalogservice
+   155  [OK]      1  --    checkoutservice, productcatalo  checkoutservice
+   156  [T3]      2  --    frontend, cartservice           productcatalogservice
+   157  [OK]      1  --    frontend, cartservice           cartservice
+   158  [NO]     10  --    shippingservice                 checkoutservice
+   159  [T3]      2  --    emailservice                    tidb-tikv
+   160  [NO]      7  --    paymentservice                  adservice
+   161  [OK]      1  --    emailservice                    emailservice
+   162  [T3]      2  --    paymentservice                  adservice
+   163  [OK]      1  --    frontend, adservice             adservice
+   164  [NO]     13  --    tidb-pd                         frontend
+   165  [T3]      2  --    recommendationservice, product  frontend
+   166  [NO]     13  --    tidb-pd                         frontend
+   167  [OK]      1  --    adservice                       adservice
+   168  [OK]      1  --    checkoutservice                 checkoutservice
+   169  [T3]      3  --    paymentservice                  adservice
+   170  [OK]      1  --    tidb-tikv                       tidb-tikv
+   171  [OK]      1  --    emailservice                    emailservice
+   172  [OK]      1  --    cartservice                     cartservice
+   173  [OK]      1  --    adservice                       adservice
+   174  [OK]      1  --    adservice                       adservice
+   175  [OK]      1  --    adservice                       adservice
+   176  [T3]      2  --    checkoutservice, paymentservic  shippingservice
+   177  [NO]      9  --    tidb-tikv                       checkoutservice
+   178  [OK]      1  --    frontend, currencyservice       frontend
+   179  [T5]      5  --    adservice                       checkoutservice
+   180  [OK]      1  --    checkoutservice, shippingservi  shippingservice
+   181  [OK]      1  --    adservice                       adservice
+   182  [OK]      1  --    frontend, recommendationservic  frontend
+   183  [OK]      1  --    emailservice                    emailservice
+   184  [OK]      1  --    frontend, adservice             adservice
+   185  [T3]      2  --    paymentservice                  adservice
+   186  [NO]     10  --    recommendationservice           frontend
+   187  [OK]      1  --    frontend, recommendationservic  recommendationservice
+   188  [OK]      1  --    tidb-tikv                       tidb-tikv
+   189  [OK]      1  --    tidb-tikv                       tidb-tikv
+   190  [OK]      1  --    emailservice                    emailservice
+   191  [OK]      1  --    frontend, adservice             adservice
+   192  [NO]     14  --    tidb-pd                         frontend
+   193  [NO]      9  --    tidb-tikv                       frontend
+   194  [OK]      1  --    frontend, cartservice           cartservice
+   195  [OK]      1  --    tidb-tikv                       tidb-tikv
+   196  [T3]      2  --    checkoutservice, productcatalo  frontend
+   197  [OK]      1  --    checkoutservice, cartservice    checkoutservice
+   198  [OK]      1  --    shippingservice                 shippingservice
+   199  [NO]      7  --    cartservice                     productcatalogservice
+   200  [OK]      1  --    frontend, checkoutservice       frontend
+   201  [OK]      1  --    adservice                       adservice
+   202  [OK]      1  --    frontend, cartservice           frontend
+   203  [OK]      1  --    cartservice, redis-cart         cartservice
+   204  [NO]      8  --    recommendationservice, product  adservice
+   205  [T5]      4  --    cartservice                     frontend
+   206  [OK]      1  --    shippingservice                 shippingservice
+   207  [T3]      2  --    adservice                       paymentservice
+   208  [T3]      2  --    adservice                       paymentservice
+   209  [T5]      4  --    recommendationservice, product  frontend
+   210  [OK]      1  --    tidb-tikv                       tidb-tikv
+   211  [OK]      1  --    adservice                       adservice
+   212  [NO]     10  --    tidb-tidb                       frontend
+   213  [T5]      4  --    currencyservice                 frontend
+   214  [OK]      1  --    tidb-tikv                       tidb-tikv
+   215  [OK]      1  --    checkoutservice                 checkoutservice
+   216  [OK]      1  --    adservice                       adservice
+   217  [OK]      1  --    checkoutservice, cartservice    cartservice
+   218  [OK]      1  --    tidb-tikv                       tidb-tikv
+   219  [T5]      4  --    frontend                        checkoutservice
+   220  [OK]      1  --    checkoutservice                 checkoutservice
+   221  [OK]      1  --    adservice                       adservice
+   222  [NO]     13  --    tidb-pd                         frontend
+   223  [T3]      2  --    emailservice                    adservice
+   224  [T5]      4  --    tidb-tikv                       adservice
+   225  [OK]      1  --    frontend, cartservice           frontend
+   226  [T3]      3  --    adservice                       checkoutservice
+   227  [OK]      1  --    tidb-tikv                       tidb-tikv
+   228  [OK]      1  --    tidb-tikv                       tidb-tikv
+   229  [OK]      1  --    checkoutservice                 checkoutservice
+   230  [T3]      3  --    checkoutservice, cartservice    frontend
+   231  [OK]      1  --    checkoutservice                 checkoutservice
+   232  [T3]      2  --    checkoutservice, emailservice   frontend
+   233  [T3]      3  --    cartservice                     adservice
+   234  [T3]      2  --    checkoutservice, paymentservic  frontend
+   235  [OK]      1  --    cartservice                     cartservice
+   236  [OK]      1  --    paymentservice                  paymentservice
+   237  [T3]      3  --    adservice                       frontend
+   238  [OK]      1  --    currencyservice                 currencyservice
+   239  [OK]      1  --    adservice                       adservice
+   240  [OK]      1  --    adservice                       adservice
+   241  [OK]      1  --    adservice                       adservice
+   242  [OK]      1  --    currencyservice                 currencyservice
+   243  [OK]      1  --    adservice                       adservice
+   244  [T5]      4  --    productcatalogservice           paymentservice
+   245  [OK]      1  --    adservice                       adservice
+   246  [OK]      1  --    checkoutservice, cartservice    checkoutservice
+   247  [T3]      3  --    productcatalogservice           shippingservice
+   248  [T3]      3  --    cartservice                     frontend
+   249  [T3]      2  --    frontend                        cartservice
+   250  [OK]      1  --    frontend, cartservice           frontend
+   251  [T3]      2  --    checkoutservice, emailservice   adservice
+   252  [OK]      1  --    recommendationservice           recommendationservice
+   253  [T3]      2  --    productcatalogservice           currencyservice
+   254  [OK]      1  --    adservice                       adservice
+   255  [T3]      3  --    checkoutservice                 paymentservice
+   256  [OK]      1  --    cartservice                     cartservice
+   257  [OK]      1  --    adservice                       adservice
+   258  [T3]      2  --    paymentservice                  adservice
+   259  [OK]      1  --    checkoutservice, shippingservi  checkoutservice
+   260  [OK]      1  --    checkoutservice, emailservice   checkoutservice
+   261  [NO]      9  --    currencyservice                 frontend
+   262  [OK]      1  --    productcatalogservice           productcatalogservice
+   263  [NO]      7  --    tidb-tikv                       frontend
+   264  [NO]     11  --    currencyservice                 cartservice
+   265  [OK]      1  --    adservice                       adservice
+   266  [OK]      1  --    paymentservice                  paymentservice
+   267  [NO]      9  --    recommendationservice           frontend
+   268  [T3]      2  --    frontend, checkoutservice       productcatalogservice
+   269  [T3]      3  --    adservice                       shippingservice
+   270  [T3]      2  --    frontend                        cartservice
+   271  [T3]      3  --    checkoutservice                 tidb-tikv
+   272  [OK]      1  --    shippingservice                 shippingservice
+   273  [OK]      1  --    frontend, productcatalogservic  productcatalogservice
+   274  [OK]      1  --    paymentservice                  paymentservice
+   275  [T3]      3  --    checkoutservice                 adservice
+   276  [OK]      1  --    checkoutservice                 checkoutservice
+   277  [OK]      1  --    adservice                       adservice
+   278  [T3]      3  --    adservice                       shippingservice
+   279  [T3]      2  --    frontend                        adservice
+   280  [NO]      6  --    tidb-tikv                       currencyservice
+   281  [OK]      1  --    adservice                       adservice
+   282  [OK]      1  --    frontend, checkoutservice       checkoutservice
+   283  [OK]      1  --    tidb-tikv                       tidb-tikv
+   284  [T3]      3  --    checkoutservice                 adservice
+   285  [T3]      3  --    checkoutservice                 frontend
+   286  [T3]      2  --    adservice                       currencyservice
+   287  [OK]      1  --    adservice                       adservice
+   288  [OK]      1  --    checkoutservice                 checkoutservice
+   289  [T5]      4  --    frontend, recommendationservic  cartservice
+   290  [T3]      2  --    frontend                        productcatalogservice
+   291  [OK]      1  --    shippingservice                 shippingservice
+   292  [T3]      2  --    checkoutservice, paymentservic  frontend
+   293  [T3]      2  --    shippingservice                 adservice
+   294  [NO]      8  --    tidb-tikv                       redis-cart
+   295  [OK]      1  --    paymentservice                  paymentservice
+   296  [NO]     13  --    tidb-tidb                       frontend
+   297  [OK]      1  --    tidb-tikv                       tidb-tikv
+   298  [OK]      1  --    checkoutservice, cartservice    checkoutservice
+   299  [NO]      8  --    currencyservice                 frontend
+   300  [OK]      1  --    shippingservice                 shippingservice
+   301  [NO]      9  --    tidb-tikv                       frontend
+   302  [NO]      6  --    adservice                       checkoutservice
+   303  [OK]      1  --    frontend, productcatalogservic  frontend
+   304  [NO]      8  --    cartservice                     frontend
+   305  [NO]      7  --    recommendationservice           frontend
+   306  [OK]      1  --    checkoutservice, productcatalo  checkoutservice
+   307  [T5]      5  --    currencyservice                 frontend
+   308  [OK]      1  --    checkoutservice                 checkoutservice
+   309  [OK]      1  --    frontend, recommendationservic  frontend
+   310  [T5]      5  --    tidb-tikv                       paymentservice
+   311  [OK]      1  --    adservice                       adservice
+   312  [T3]      2  --    cartservice, redis-cart         frontend
+   313  [OK]      1  --    adservice                       adservice
+   314  [OK]      1  --    adservice                       adservice
+   315  [OK]      1  --    recommendationservice           recommendationservice
+   316  [T5]      4  --    shippingservice                 frontend
+   317  [T5]      5  --    adservice                       cartservice
+
+========================================================================
+  Top-1=52.20%  Top-3=78.30%  Top-5=84.91%  |  CF-CBN avg 2.1ms  LLM avg 0.00s
+========================================================================

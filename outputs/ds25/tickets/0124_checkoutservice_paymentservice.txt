@@ -1,0 +1,45 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network corrupt
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3986
+  #2  paymentservice                      fused_score=0.2669
+  #3  frontend                            fused_score=0.2598
+  #4  shippingservice                     fused_score=0.1182
+  #5  productcatalogservice               fused_score=0.1151
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['request', 'response', 'rrt', 'rrt_max', 'timeout']  (CF_raw=7.7568)
+    paymentservice                      ['pod_memory_working_set_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max']  (CF_raw=9.5813)
+    frontend                            ['error', 'rrt', 'rrt_max', 'server_error', 'timeout']  (CF_raw=10.2039)
+    shippingservice                     ['request', 'response', 'rrt_max']  (CF_raw=2.9546)
+    productcatalogservice               ['pod_cpu_usage']  (CF_raw=3.2256)
+  Other anomalous entities:
+    [service] emailservice                    ['request', 'response']
+    [pod]     shippingservice-2               ['request', 'response']
+    [pod]     shippingservice-1               ['request', 'response']
+    [pod]     productcatalogservice-0         ['pod_cpu_usage']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max']
+    [pod]     frontend-1                      ['error', 'rrt', 'rrt_max', 'server_error', 'timeout']
+    [pod]     emailservice-2                  ['request', 'response']
+    [pod]     emailservice-1                  ['request', 'response']
+    [pod]     emailservice-0                  ['request', 'response']
+    [pod]     currencyservice-2               ['request', 'response']
+    [pod]     checkoutservice-2               ['rrt', 'rrt_max', 'timeout']
+    [pod]     checkoutservice-1               ['request', 'response', 'rrt', 'rrt_max']
+    [pod]     cartservice-2                   ['request', 'response']
+    [pod]     cartservice-1                   ['request', 'response']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max']
+    [pod]     frontend-2                      ['error', 'rrt', 'rrt_max', 'server_error']
+    [pod]     frontend-0                      ['error', 'rrt', 'rrt_max', 'server_error']
+    [pod]     tidb-tikv                       ['raft_propose_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

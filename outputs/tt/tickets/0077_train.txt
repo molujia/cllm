@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  train                               fused_score=0.2588
+  #2  admin-travel                        fused_score=0.2296
+  #3  travel                              fused_score=0.2237
+  #4  route                               fused_score=0.2038
+  #5  frontend                            fused_score=0.1951
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    train                               ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    admin-travel                        ['error', 'latency-50', 'latency-90', 'mem']  (CF_raw=3.9853)
+    travel                              ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            ['error', 'latency-90']  (CF_raw=3.3853)
+  Other anomalous entities:
+    [service] order                           ['mem']
+    [service] basic                           ['latency-90']
+    [service] price                           ['latency-90']
+    [service] auth                            ['mem']
+    [service] food                            ['latency-90', 'mem']
+    [service] ticketinfo                      ['latency-90']
+    [service] seat                            ['latency-50', 'latency-90']
+    [service] rebook                          ['cpu']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

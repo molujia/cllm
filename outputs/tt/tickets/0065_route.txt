@@ -1,0 +1,33 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  route                               fused_score=0.4001
+  #2  travel                              fused_score=0.3493
+  #3  food                                fused_score=0.2296
+  #4  train                               fused_score=0.1870
+  #5  order                               fused_score=0.1768
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    route                               ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    travel                              ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    food                                ['cpu', 'latency-50', 'latency-90']  (CF_raw=0.9000)
+    train                               (no anomalous metrics)  (CF_raw=0.0000)
+    order                               ['latency-90']  (CF_raw=0.3000)
+  Other anomalous entities:
+    [service] frontend                        ['latency-90']
+    [service] basic                           ['latency-90']
+    [service] assurance                       ['mem']
+    [service] ticketinfo                      ['latency-90']
+    [service] preserve                        ['latency-50']
+    [service] seat                            ['latency-50', 'latency-90']
+    [service] admin-travel                    ['latency-50', 'latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

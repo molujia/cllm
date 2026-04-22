@@ -1,0 +1,30 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : dns fault   |   Fault type: dns error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.5253
+  #2  adservice                           fused_score=0.1915
+  #3  tidb-tikv                           fused_score=0.1360
+  #4  shippingservice                     fused_score=0.1077
+  #5  emailservice                        fused_score=0.0979
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['error', 'error_ratio', 'rrt_max', 'server_error', 'server_error_ratio']  (CF_raw=10.5735)
+    adservice                           ['rrt_max']  (CF_raw=3.3609)
+    tidb-tikv                           ['raft_propose_wait']  (CF_raw=0.3000)
+    shippingservice                     ['rrt_max']  (CF_raw=3.3609)
+    emailservice                        ['rrt']  (CF_raw=3.3609)
+  Other anomalous entities:
+    [pod]     adservice-2                     ['rrt_max']
+    [pod]     checkoutservice-2               ['error', 'error_ratio', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     emailservice-0                  ['rrt']
+    [pod]     tidb-tikv                       ['raft_propose_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

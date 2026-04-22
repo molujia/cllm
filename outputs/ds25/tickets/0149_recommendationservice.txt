@@ -1,0 +1,40 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  recommendationservice               fused_score=0.2772
+  #2  checkoutservice                     fused_score=0.1829
+  #3  adservice                           fused_score=0.1624
+  #4  currencyservice                     fused_score=0.1359
+  #5  tidb-tikv                           fused_score=0.1024
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    recommendationservice               ['pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_memory_working_set_bytes', 'pod_network_transmit_packets', 'pod_processes', 'rrt', 'rrt_max']  (CF_raw=15.3093)
+    checkoutservice                     ['client_error', 'error']  (CF_raw=2.6704)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     ['pod_cpu_usage', 'pod_memory_working_set_bytes']  (CF_raw=6.0216)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] redis-cart                      ['request', 'response', 'rrt']
+    [service] frontend                        ['request', 'response']
+    [service] productcatalogservice           ['rrt']
+    [service] cartservice                     ['request', 'response']
+    [pod]     checkoutservice-2               ['client_error', 'error']
+    [pod]     cartservice-2                   ['response']
+    [pod]     redis-cart-0                    ['request', 'response', 'rrt']
+    [pod]     recommendationservice-2         ['pod_cpu_usage', 'pod_network_transmit_packets', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     productcatalogservice-1         ['rrt']
+    [pod]     productcatalogservice-0         ['rrt']
+    [pod]     emailservice-2                  ['rrt_max']
+    [pod]     currencyservice-2               ['pod_cpu_usage', 'pod_memory_working_set_bytes']
+    [pod]     recommendationservice-0         ['pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_memory_working_set_bytes', 'pod_processes']
+    [pod]     recommendationservice-1         ['pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_processes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,35 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm cpu
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.5637
+  #2  checkoutservice                     fused_score=0.1006
+  #3  emailservice                        fused_score=0.0972
+  #4  tidb-pd                             fused_score=0.0879
+  #5  productcatalogservice               fused_score=0.0859
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'rrt', 'rrt_max']  (CF_raw=11.1738)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    emailservice                        ['request', 'response', 'rrt']  (CF_raw=3.5585)
+    tidb-pd                             ['cpu_usage']  (CF_raw=4.0036)
+    productcatalogservice               ['pod_memory_working_set_bytes']  (CF_raw=3.1682)
+  Other anomalous entities:
+    [pod]     emailservice-1                  ['request', 'response']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     productcatalogservice-1         ['pod_memory_working_set_bytes']
+    [pod]     productcatalogservice-0         ['pod_memory_working_set_bytes']
+    [pod]     adservice-1                     ['pod_cpu_usage', 'rrt']
+    [pod]     tidb-tidb                       ['duration_99th']
+    [pod]     tidb-tikv                       ['raft_propose_wait']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

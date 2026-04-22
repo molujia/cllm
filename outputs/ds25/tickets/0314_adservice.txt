@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4098
+  #2  checkoutservice                     fused_score=0.2228
+  #3  tidb-tikv                           fused_score=0.0928
+  #4  productcatalogservice               fused_score=0.0806
+  #5  frontend                            fused_score=0.0795
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error_ratio', 'error_ratio', 'pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_fs_writes_bytes', 'pod_memory_working_set_bytes', 'pod_processes']  (CF_raw=15.4056)
+    checkoutservice                     ['client_error', 'error']  (CF_raw=3.1972)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    productcatalogservice               ['client_error', 'error']  (CF_raw=3.1972)
+    frontend                            (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     productcatalogservice-2         ['client_error', 'error']
+    [pod]     emailservice-1                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     checkoutservice-2               ['client_error', 'error']
+    [pod]     adservice-1                     ['client_error_ratio', 'error_ratio', 'pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_processes']
+    [pod]     checkoutservice-0               ['client_error', 'error']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_processes']
+    [pod]     shippingservice-0               ['pod_fs_reads_bytes']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'pod_fs_writes_bytes', 'pod_memory_working_set_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

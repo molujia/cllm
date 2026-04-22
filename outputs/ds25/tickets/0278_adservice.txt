@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm latency
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  shippingservice                     fused_score=0.2742
+  #2  checkoutservice                     fused_score=0.2145
+  #3  adservice                           fused_score=0.2076
+  #4  currencyservice                     fused_score=0.1705
+  #5  paymentservice                      fused_score=0.1626
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    shippingservice                     ['rrt', 'rrt_max']  (CF_raw=7.2973)
+    checkoutservice                     ['client_error', 'error']  (CF_raw=3.3730)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     ['pod_cpu_usage']  (CF_raw=4.4448)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=3.4901)
+  Other anomalous entities:
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-2               ['rrt', 'rrt_max']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-2               ['pod_cpu_usage']
+    [pod]     checkoutservice-0               ['client_error', 'error']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

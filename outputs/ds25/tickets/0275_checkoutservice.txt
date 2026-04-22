@@ -1,0 +1,27 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : dns fault   |   Fault type: dns error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3189
+  #2  cartservice                         fused_score=0.2902
+  #3  checkoutservice                     fused_score=0.0921
+  #4  tidb-tikv                           fused_score=0.0860
+  #5  currencyservice                     fused_score=0.0442
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    cartservice                         ['timeout']  (CF_raw=9.9000)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     cartservice-0                   ['timeout']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

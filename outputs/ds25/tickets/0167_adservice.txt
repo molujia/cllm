@@ -1,0 +1,38 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm latency
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3125
+  #2  productcatalogservice               fused_score=0.2599
+  #3  tidb-tidb                           fused_score=0.2430
+  #4  tidb-pd                             fused_score=0.2388
+  #5  currencyservice                     fused_score=0.2214
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'response']  (CF_raw=2.9051)
+    productcatalogservice               ['request', 'response', 'rrt']  (CF_raw=3.7796)
+    tidb-tidb                           ['cpu_usage']  (CF_raw=4.2924)
+    tidb-pd                             ['cpu_usage']  (CF_raw=4.2924)
+    currencyservice                     ['pod_memory_working_set_bytes']  (CF_raw=3.3794)
+  Other anomalous entities:
+    [service] recommendationservice           ['response']
+    [pod]     shippingservice-1               ['pod_network_receive_bytes', 'pod_network_receive_packets']
+    [pod]     recommendationservice-2         ['request']
+    [pod]     frontend-2                      ['response']
+    [pod]     emailservice-2                  ['response']
+    [pod]     adservice-0                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'response']
+    [pod]     productcatalogservice-2         ['request', 'response']
+    [pod]     productcatalogservice-0         ['rrt']
+    [pod]     currencyservice-0               ['pod_memory_working_set_bytes']
+    [pod]     cartservice-2                   ['request', 'response']
+    [pod]     tidb-tidb                       ['cpu_usage']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

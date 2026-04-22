@@ -1,0 +1,27 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm exception
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  productcatalogservice               fused_score=0.2716
+  #2  adservice                           fused_score=0.2262
+  #3  shippingservice                     fused_score=0.1640
+  #4  tidb-tikv                           fused_score=0.1088
+  #5  checkoutservice                     fused_score=0.1088
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    productcatalogservice               ['pod_network_transmit_packets']  (CF_raw=4.9500)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     productcatalogservice-1         ['pod_network_transmit_packets']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

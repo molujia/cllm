@@ -1,0 +1,154 @@
+{
+  "edges": [
+    [
+      "frontend",
+      "checkoutservice"
+    ],
+    [
+      "frontend",
+      "adservice"
+    ],
+    [
+      "frontend",
+      "recommendationservice"
+    ],
+    [
+      "frontend",
+      "productcatalogservice"
+    ],
+    [
+      "frontend",
+      "cartservice"
+    ],
+    [
+      "frontend",
+      "shippingservice"
+    ],
+    [
+      "frontend",
+      "currencyservice"
+    ],
+    [
+      "recommendationservice",
+      "productcatalogservice"
+    ],
+    [
+      "cartservice",
+      "redis-cart"
+    ],
+    [
+      "checkoutservice",
+      "emailservice"
+    ],
+    [
+      "checkoutservice",
+      "paymentservice"
+    ],
+    [
+      "tidb-tidb",
+      "tidb-tikv"
+    ],
+    [
+      "tidb-tidb",
+      "tidb-pd"
+    ],
+    [
+      "tidb-tikv",
+      "tidb-tidb"
+    ],
+    [
+      "tidb-tikv",
+      "tidb-pd"
+    ],
+    [
+      "tidb-pd",
+      "tidb-tikv"
+    ],
+    [
+      "tidb-pd",
+      "tidb-tidb"
+    ]
+  ],
+  "changes": [
+    {
+      "action": "remove",
+      "parent": "frontend",
+      "child": "emailservice",
+      "reason": "[Step-0 edge_prior] frontend does not directly invoke emailservice. This edge arises from co-occurrence of high frontend load with email notification delays via a shared downstream bottleneck. It is a confounding variable, not a direct service call dependency.",
+      "actor": "edge_filter_prior",
+      "timestamp": "2026-04-13T01:07:01.882580"
+    },
+    {
+      "action": "remove",
+      "parent": "frontend",
+      "child": "paymentservice",
+      "reason": "[Step-0 edge_prior] frontend invokes paymentservice only indirectly via checkoutservice. A direct frontend->paymentservice edge is a false positive inferred from latency correlation between the frontend page and the payment gateway during peak load periods.",
+      "actor": "edge_filter_prior",
+      "timestamp": "2026-04-13T01:07:01.882610"
+    },
+    {
+      "action": "remove",
+      "parent": "recommendationservice",
+      "child": "currencyservice",
+      "reason": "[Step-0 edge_prior] recommendationservice fetches product data from productcatalogservice but does not call currencyservice directly. This edge was incorrectly inferred from a shared response-time pattern during a currency fluctuation event that also affected recommendation latency.",
+      "actor": "edge_filter_prior",
+      "timestamp": "2026-04-13T01:07:01.882622"
+    },
+    {
+      "action": "remove",
+      "parent": "cartservice",
+      "child": "paymentservice",
+      "reason": "[Step-0 edge_prior] cartservice does not directly invoke paymentservice. The dependency is mediated by checkoutservice: cartservice -> checkoutservice -> paymentservice. The direct edge is a false positive inferred from SLA monitoring data and would create a spurious collider at paymentservice.",
+      "actor": "edge_filter_prior",
+      "timestamp": "2026-04-13T01:07:01.882632"
+    },
+    {
+      "action": "remove",
+      "parent": "productcatalogservice",
+      "child": "tidb-tidb",
+      "reason": "Rule 2 — Transitive redundancy in service chains. Both productcatalogservice and adservice call tidb-tidb directly, but there's no clear evidence that productcatalogservice's effect on tidb-tidb is fully mediated through another service. However, this collider pattern (with tidb-tikv and tidb-pd as co-parents) suggests potential spurious correlation. This resembles Step-0 pattern where correlation from shared infrastructure (database components) creates apparent direct edges. Since tidb-tidb is a database component, direct edges from application services might be correlation artifacts rather than true causation.",
+      "actor": "edge_filter_collider",
+      "timestamp": "2026-04-13T01:07:38.212559"
+    },
+    {
+      "action": "remove",
+      "parent": "adservice",
+      "child": "tidb-tidb",
+      "reason": "Rule 2 — Transitive redundancy in service chains. Both productcatalogservice and adservice call tidb-tidb directly, but there's no clear evidence that adservice's effect on tidb-tidb is fully mediated through another service. However, this collider pattern (with tidb-tikv and tidb-pd as co-parents) suggests potential spurious correlation. This resembles Step-0 pattern where correlation from shared infrastructure (database components) creates apparent direct edges. Since tidb-tidb is a database component, direct edges from application services might be correlation artifacts rather than true causation.",
+      "actor": "edge_filter_collider",
+      "timestamp": "2026-04-13T01:07:38.212615"
+    },
+    {
+      "action": "remove",
+      "parent": "productcatalogservice",
+      "child": "tidb-tikv",
+      "reason": "Rule 2 — Transitive redundancy in service chains. Application services likely affect tidb-tikv through tidb-tidb (the SQL layer) rather than directly. This resembles Step-0 pattern where correlation from shared infrastructure creates apparent direct edges. Since tidb-tikv is a storage component, it should primarily be accessed via tidb-tidb.",
+      "actor": "edge_filter_collider",
+      "timestamp": "2026-04-13T01:07:38.212631"
+    },
+    {
+      "action": "remove",
+      "parent": "adservice",
+      "child": "tidb-tikv",
+      "reason": "Rule 2 — Transitive redundancy in service chains. Application services likely affect tidb-tikv through tidb-tidb (the SQL layer) rather than directly. This resembles Step-0 pattern where correlation from shared infrastructure creates apparent direct edges. Since tidb-tikv is a storage component, it should primarily be accessed via tidb-tidb.",
+      "actor": "edge_filter_collider",
+      "timestamp": "2026-04-13T01:07:38.212643"
+    },
+    {
+      "action": "remove",
+      "parent": "productcatalogservice",
+      "child": "tidb-pd",
+      "reason": "Rule 2 — Transitive redundancy in service chains. Application services likely affect tidb-pd (placement driver) through tidb-tidb rather than directly. This resembles Step-0 pattern where correlation from shared infrastructure creates apparent direct edges. Since tidb-pd is a management component, it should primarily interact with tidb-tidb and tidb-tikv.",
+      "actor": "edge_filter_collider",
+      "timestamp": "2026-04-13T01:07:38.212659"
+    },
+    {
+      "action": "remove",
+      "parent": "adservice",
+      "child": "tidb-pd",
+      "reason": "Rule 2 — Transitive redundancy in service chains. Application services likely affect tidb-pd (placement driver) through tidb-tidb rather than directly. This resembles Step-0 pattern where correlation from shared infrastructure creates apparent direct edges. Since tidb-pd is a management component, it should primarily interact with tidb-tidb and tidb-tikv.",
+      "actor": "edge_filter_collider",
+      "timestamp": "2026-04-13T01:07:38.212670"
+    }
+  ]
+}

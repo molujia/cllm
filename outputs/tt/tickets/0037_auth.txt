@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: packet loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  train                               fused_score=0.3714
+  #2  auth                                fused_score=0.3065
+  #3  travel                              fused_score=0.2280
+  #4  route                               fused_score=0.1815
+  #5  user                                fused_score=0.1531
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    train                               ['latency-50']  (CF_raw=0.3000)
+    auth                                ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    travel                              ['mem']  (CF_raw=0.3000)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+    user                                ['cpu', 'mem']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] frontend                        ['latency-90']
+    [service] order                           ['mem']
+    [service] avatar                          ['mem']
+    [service] price                           ['mem']
+    [service] station-food                    ['mem']
+    [service] notification                    ['workload']
+    [service] ticketinfo                      ['cpu']
+    [service] preserve                        ['cpu']
+    [service] seat                            ['mem']
+    [service] config                          ['mem']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

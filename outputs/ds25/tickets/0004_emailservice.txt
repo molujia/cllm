@@ -1,0 +1,27 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : misconfiguration   |   Fault type: target port misconfig
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  cartservice                         fused_score=0.9291
+  #2  tidb-tidb                           fused_score=0.0398
+  #3  currencyservice                     fused_score=0.0107
+  #4  frontend                            fused_score=0.0107
+  #5  adservice                           fused_score=0.0072
+       [alpha=0.924 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    cartservice                         ['rrt', 'rrt_max']  (CF_raw=16.9492)
+    tidb-tidb                           (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            (no anomalous metrics)  (CF_raw=0.0000)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     cartservice-0                   ['rrt', 'rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

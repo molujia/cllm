@@ -1,0 +1,39 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : dns fault   |   Fault type: dns error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4754
+  #2  shippingservice                     fused_score=0.2752
+  #3  frontend                            fused_score=0.2130
+  #4  paymentservice                      fused_score=0.1214
+  #5  tidb-pd                             fused_score=0.0962
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['error', 'error_ratio', 'rrt_max', 'server_error', 'server_error_ratio']  (CF_raw=8.7592)
+    shippingservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=8.6453)
+    frontend                            ['error', 'rrt_max', 'server_error']  (CF_raw=5.7469)
+    paymentservice                      ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=2.8024)
+    tidb-pd                             ['cpu_usage']  (CF_raw=3.5411)
+  Other anomalous entities:
+    [service] emailservice                    ['request', 'response']
+    [pod]     checkoutservice-1               ['error', 'error_ratio', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     currencyservice-0               ['request', 'response']
+    [pod]     emailservice-0                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     emailservice-1                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     emailservice-2                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     frontend-0                      ['error', 'rrt_max', 'server_error']
+    [pod]     frontend-1                      ['error', 'rrt_max', 'server_error']
+    [pod]     frontend-2                      ['server_error']
+    [pod]     paymentservice-0                ['request', 'response']
+    [pod]     paymentservice-1                ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     shippingservice-0               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

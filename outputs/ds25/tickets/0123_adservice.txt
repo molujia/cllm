@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.5729
+  #2  checkoutservice                     fused_score=0.1135
+  #3  shippingservice                     fused_score=0.0878
+  #4  productcatalogservice               fused_score=0.0853
+  #5  tidb-tikv                           fused_score=0.0807
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']  (CF_raw=12.7469)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['rrt']  (CF_raw=2.9251)
+    productcatalogservice               ['rrt']  (CF_raw=2.9251)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] redis-cart                      ['rrt']
+    [pod]     shippingservice-1               ['rrt']
+    [pod]     redis-cart-0                    ['rrt']
+    [pod]     productcatalogservice-0         ['rrt']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'pod_processes', 'rrt']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     adservice-1                     ['pod_cpu_usage', 'pod_processes', 'rrt']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

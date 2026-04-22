@@ -1,0 +1,39 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod failure
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  frontend                            fused_score=0.3055
+  #2  adservice                           fused_score=0.2407
+  #3  productcatalogservice               fused_score=0.2373
+  #4  currencyservice                     fused_score=0.1470
+  #5  checkoutservice                     fused_score=0.1379
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    frontend                            ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'server_error', 'server_error_ratio']  (CF_raw=11.4375)
+    adservice                           ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=5.9130)
+    productcatalogservice               ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']  (CF_raw=8.6212)
+    currencyservice                     ['pod_memory_working_set_bytes', 'rrt']  (CF_raw=5.2117)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] recommendationservice           ['request', 'response']
+    [service] shippingservice                 ['request', 'response']
+    [pod]     recommendationservice-0         ['pod_network_transmit_packets']
+    [pod]     frontend-2                      ['error', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'server_error', 'server_error_ratio']
+    [pod]     frontend-0                      ['error', 'error_ratio', 'pod_network_transmit_packets', 'request', 'response', 'server_error', 'server_error_ratio']
+    [pod]     currencyservice-2               ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-1               ['rrt']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     shippingservice-2               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     productcatalogservice-0         ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     frontend-1                      ['error', 'error_ratio', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'server_error', 'server_error_ratio']
+    [pod]     tidb-tidb                       ['cpu_usage']
+    [pod]     tidb-tikv                       ['raft_apply_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

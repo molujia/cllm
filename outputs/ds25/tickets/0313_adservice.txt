@@ -1,0 +1,29 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4636
+  #2  checkoutservice                     fused_score=0.1808
+  #3  paymentservice                      fused_score=0.1783
+  #4  frontend                            fused_score=0.0880
+  #5  tidb-tikv                           fused_score=0.0610
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'pod_processes', 'rrt']  (CF_raw=11.8751)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    paymentservice                      ['pod_memory_working_set_bytes', 'rrt']  (CF_raw=7.3645)
+    frontend                            (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes']
+    [pod]     paymentservice-1                ['rrt']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'pod_processes', 'rrt']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

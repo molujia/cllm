@@ -1,0 +1,32 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.2919
+  #2  paymentservice                      fused_score=0.2825
+  #3  adservice                           fused_score=0.2632
+  #4  frontend                            fused_score=0.1829
+  #5  cartservice                         fused_score=0.1036
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['rrt_max']  (CF_raw=3.4847)
+    paymentservice                      ['rrt', 'rrt_max']  (CF_raw=7.2841)
+    adservice                           ['pod_memory_working_set_bytes', 'request', 'response']  (CF_raw=3.8900)
+    frontend                            ['rrt_max']  (CF_raw=3.4847)
+    cartservice                         ['pod_network_transmit_bytes']  (CF_raw=0.4894)
+  Other anomalous entities:
+    [service] shippingservice                 ['request', 'response']
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes']
+    [pod]     cartservice-0                   ['pod_network_transmit_bytes']
+    [pod]     checkoutservice-0               ['rrt_max']
+    [pod]     frontend-1                      ['rrt_max']
+    [pod]     paymentservice-0                ['rrt', 'rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

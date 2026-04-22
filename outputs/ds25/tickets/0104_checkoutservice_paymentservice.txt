@@ -1,0 +1,40 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4286
+  #2  paymentservice                      fused_score=0.2665
+  #3  frontend                            fused_score=0.1884
+  #4  adservice                           fused_score=0.1599
+  #5  cartservice                         fused_score=0.1414
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'rrt_max']  (CF_raw=8.1075)
+    paymentservice                      ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=8.0815)
+    frontend                            ['rrt', 'rrt_max']  (CF_raw=5.3052)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    cartservice                         ['pod_network_transmit_bytes', 'rrt_max']  (CF_raw=3.0462)
+  Other anomalous entities:
+    [service] redis-cart                      ['rrt_max']
+    [pod]     redis-cart-0                    ['rrt_max']
+    [pod]     productcatalogservice-2         ['rrt_max']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']
+    [pod]     frontend-2                      ['rrt', 'rrt_max']
+    [pod]     frontend-1                      ['rrt', 'rrt_max']
+    [pod]     frontend-0                      ['rrt', 'rrt_max']
+    [pod]     currencyservice-1               ['pod_memory_working_set_bytes']
+    [pod]     cartservice-1                   ['pod_network_transmit_bytes']
+    [pod]     paymentservice-1                ['rrt', 'rrt_max']
+    [pod]     checkoutservice-2               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'rrt_max']
+    [pod]     cartservice-2                   ['rrt_max']
+    [pod]     currencyservice-0               ['pod_memory_working_set_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

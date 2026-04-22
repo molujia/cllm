@@ -1,0 +1,38 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : erroneous change   |   Fault type: code error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  cartservice                         fused_score=0.3209
+  #2  checkoutservice                     fused_score=0.2681
+  #3  frontend                            fused_score=0.2073
+  #4  tidb-tikv                           fused_score=0.1034
+  #5  productcatalogservice               fused_score=0.0944
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    cartservice                         ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'rrt']  (CF_raw=12.0449)
+    checkoutservice                     ['request', 'response', 'rrt', 'rrt_max']  (CF_raw=5.8351)
+    frontend                            ['error', 'rrt_max', 'server_error', 'server_error_ratio']  (CF_raw=7.1338)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    productcatalogservice               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']  (CF_raw=2.3593)
+  Other anomalous entities:
+    [service] redis-cart                      ['request', 'response']
+    [pod]     cartservice-0                   ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'rrt']
+    [pod]     cartservice-1                   ['pod_cpu_usage']
+    [pod]     checkoutservice-0               ['rrt', 'rrt_max']
+    [pod]     checkoutservice-2               ['rrt', 'rrt_max']
+    [pod]     currencyservice-2               ['pod_cpu_usage']
+    [pod]     frontend-0                      ['error', 'server_error']
+    [pod]     frontend-1                      ['error', 'server_error', 'server_error_ratio']
+    [pod]     frontend-2                      ['error', 'rrt_max', 'server_error', 'server_error_ratio']
+    [pod]     productcatalogservice-0         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     redis-cart-0                    ['request', 'response']
+    [pod]     shippingservice-2               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

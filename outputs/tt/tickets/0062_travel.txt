@@ -1,0 +1,45 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: packet loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  travel                              fused_score=0.3625
+  #2  route                               fused_score=0.2954
+  #3  admin-travel                        fused_score=0.2296
+  #4  food                                fused_score=0.1853
+  #5  frontend                            fused_score=0.1853
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    travel                              ['error', 'latency-50', 'latency-90']  (CF_raw=2.8077)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+    admin-travel                        ['error', 'latency-50', 'latency-90', 'mem']  (CF_raw=3.1077)
+    food                                ['error', 'latency-50']  (CF_raw=2.5077)
+    frontend                            ['error', 'latency-90']  (CF_raw=2.5077)
+  Other anomalous entities:
+    [service] admin-order                     ['cpu']
+    [service] order                           ['mem']
+    [service] voucher                         ['mem']
+    [service] admin-route                     ['cpu']
+    [service] travel-plan                     ['cpu', 'mem']
+    [service] verification-code               ['cpu']
+    [service] user                            ['cpu']
+    [service] contacts                        ['cpu']
+    [service] notification                    ['cpu']
+    [service] execute                         ['cpu']
+    [service] route-plan                      ['cpu']
+    [service] admin-user                      ['cpu']
+    [service] payment                         ['cpu']
+    [service] preserve                        ['cpu']
+    [service] security                        ['cpu']
+    [service] seat                            ['cpu']
+    [service] cancel                          ['cpu']
+    [service] rebook                          ['cpu', 'mem']
+    [service] admin-basic-info                ['cpu', 'latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

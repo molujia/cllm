@@ -1,0 +1,38 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4640
+  #2  checkoutservice                     fused_score=0.1715
+  #3  frontend                            fused_score=0.0786
+  #4  tidb-tikv                           fused_score=0.0596
+  #5  currencyservice                     fused_score=0.0548
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_memory_working_set_bytes', 'pod_processes', 'request', 'response', 'rrt', 'rrt_max', 'timeout']  (CF_raw=26.5533)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            ['request', 'response', 'rrt_max']  (CF_raw=3.1549)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    currencyservice                     ['pod_memory_working_set_bytes']  (CF_raw=2.7821)
+  Other anomalous entities:
+    [service] redis-cart                      ['request', 'response']
+    [service] recommendationservice           ['request', 'response']
+    [service] productcatalogservice           ['request', 'response']
+    [service] cartservice                     ['request', 'response']
+    [pod]     cartservice-2                   ['response']
+    [pod]     redis-cart-0                    ['request', 'response']
+    [pod]     frontend-1                      ['rrt_max']
+    [pod]     currencyservice-0               ['pod_memory_working_set_bytes']
+    [pod]     recommendationservice-2         ['request', 'response']
+    [pod]     adservice-2                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage', 'pod_fs_reads_bytes', 'pod_processes', 'timeout']
+    [pod]     adservice-1                     ['pod_memory_working_set_bytes', 'request', 'response', 'rrt', 'rrt_max']
+    [pod]     adservice-0                     ['pod_memory_working_set_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

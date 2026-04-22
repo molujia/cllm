@@ -1,0 +1,29 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm gc
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.5005
+  #2  checkoutservice                     fused_score=0.2513
+  #3  tidb-tikv                           fused_score=0.0594
+  #4  paymentservice                      fused_score=0.0445
+  #5  frontend                            fused_score=0.0389
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_fs_reads_bytes', 'rrt_max', 'timeout']  (CF_raw=24.3343)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    paymentservice                      (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     adservice-2                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_fs_reads_bytes', 'rrt_max', 'timeout']
+    [pod]     adservice-1                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'rrt_max', 'timeout']
+    [pod]     adservice-0                     ['timeout']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

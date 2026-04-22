@@ -1,0 +1,43 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm cpu
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3156
+  #2  productcatalogservice               fused_score=0.2199
+  #3  tidb-tikv                           fused_score=0.1990
+  #4  checkoutservice                     fused_score=0.1791
+  #5  frontend                            fused_score=0.1512
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'pod_network_transmit_packets', 'request', 'response', 'rrt', 'rrt_max']  (CF_raw=9.3233)
+    productcatalogservice               ['pod_cpu_usage', 'rrt', 'rrt_max']  (CF_raw=8.2141)
+    tidb-tikv                           ['memory_usage', 'raft_propose_wait']  (CF_raw=2.7695)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            ['pod_cpu_usage']  (CF_raw=3.0647)
+  Other anomalous entities:
+    [service] redis-cart                      ['timeout']
+    [service] emailservice                    ['rrt']
+    [pod]     redis-cart-0                    ['timeout']
+    [pod]     productcatalogservice-0         ['rrt']
+    [pod]     frontend-1                      ['pod_cpu_usage']
+    [pod]     emailservice-2                  ['rrt_max']
+    [pod]     emailservice-0                  ['rrt', 'rrt_max']
+    [pod]     cartservice-1                   ['pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'request', 'response', 'rrt']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'pod_network_transmit_packets', 'rrt', 'rrt_max']
+    [pod]     productcatalogservice-2         ['pod_cpu_usage']
+    [pod]     cartservice-0                   ['timeout']
+    [pod]     adservice-1                     ['pod_cpu_usage', 'rrt']
+    [pod]     productcatalogservice-1         ['rrt_max']
+    [pod]     tidb-tidb                       ['duration_99th']
+    [pod]     tidb-tikv                       ['memory_usage', 'raft_propose_wait']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,37 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : io fault   |   Fault type: io fault
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  tidb-tikv                           fused_score=0.3132
+  #2  frontend                            fused_score=0.2779
+  #3  redis-cart                          fused_score=0.2359
+  #4  productcatalogservice               fused_score=0.1555
+  #5  shippingservice                     fused_score=0.1468
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    tidb-tikv                           ['cpu_usage', 'raft_apply_wait']  (CF_raw=3.9295)
+    frontend                            ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets']  (CF_raw=5.7141)
+    redis-cart                          ['pod_cpu_usage', 'pod_processes']  (CF_raw=5.9921)
+    productcatalogservice               ['pod_memory_working_set_bytes']  (CF_raw=2.8918)
+    shippingservice                     ['pod_memory_working_set_bytes']  (CF_raw=2.8918)
+  Other anomalous entities:
+    [service] recommendationservice           ['rrt_max']
+    [pod]     emailservice-1                  ['pod_network_receive_packets']
+    [pod]     emailservice-2                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     frontend-1                      ['pod_cpu_usage']
+    [pod]     frontend-2                      ['pod_network_receive_bytes', 'pod_network_receive_packets']
+    [pod]     productcatalogservice-2         ['pod_memory_working_set_bytes']
+    [pod]     recommendationservice-2         ['rrt_max']
+    [pod]     redis-cart-0                    ['pod_cpu_usage', 'pod_processes']
+    [pod]     shippingservice-2               ['pod_memory_working_set_bytes']
+    [pod]     frontend-0                      ['pod_network_transmit_packets']
+    [pod]     tidb-tikv                       ['cpu_usage', 'raft_apply_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

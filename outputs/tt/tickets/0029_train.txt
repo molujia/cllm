@@ -1,0 +1,35 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  train                               fused_score=0.7244
+  #2  travel                              fused_score=0.4832
+  #3  inside-payment                      fused_score=0.4406
+  #4  admin-travel                        fused_score=0.2937
+  #5  config                              fused_score=0.2937
+       [alpha=0.587 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    train                               ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    travel                              ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    inside-payment                      ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    admin-travel                        ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    config                              ['cpu', 'mem']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] frontend                        ['latency-90']
+    [service] order                           ['latency-90']
+    [service] station                         ['mem']
+    [service] basic                           ['latency-90']
+    [service] price                           ['mem']
+    [service] auth                            ['mem']
+    [service] station-food                    ['mem']
+    [service] consign                         ['latency-90']
+    [service] cancel                          ['mem']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

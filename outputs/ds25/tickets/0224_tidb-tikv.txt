@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : io fault   |   Fault type: io fault
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.2637
+  #2  redis-cart                          fused_score=0.2387
+  #3  paymentservice                      fused_score=0.1504
+  #4  tidb-tikv                           fused_score=0.1452
+  #5  cartservice                         fused_score=0.1393
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_memory_working_set_bytes']  (CF_raw=3.0255)
+    redis-cart                          ['pod_cpu_usage', 'pod_fs_writes_bytes', 'timeout']  (CF_raw=6.5989)
+    paymentservice                      ['rrt']  (CF_raw=3.0255)
+    tidb-tikv                           ['raft_apply_wait']  (CF_raw=0.3000)
+    cartservice                         ['timeout']  (CF_raw=2.3375)
+  Other anomalous entities:
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-0               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     emailservice-0                  ['rrt']
+    [pod]     frontend-2                      ['pod_network_receive_bytes', 'pod_network_receive_packets']
+    [pod]     paymentservice-2                ['rrt']
+    [pod]     redis-cart-0                    ['pod_cpu_usage', 'pod_fs_writes_bytes', 'timeout']
+    [pod]     shippingservice-1               ['pod_memory_working_set_bytes']
+    [pod]     tidb-tikv                       ['raft_apply_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

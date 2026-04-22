@@ -1,0 +1,34 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm latency
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3762
+  #2  adservice                           fused_score=0.3496
+  #3  currencyservice                     fused_score=0.1779
+  #4  paymentservice                      fused_score=0.1716
+  #5  emailservice                        fused_score=0.1656
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['client_error', 'error', 'request', 'response']  (CF_raw=3.5241)
+    adservice                           ['client_error_ratio', 'error_ratio', 'response', 'timeout']  (CF_raw=5.9109)
+    currencyservice                     ['rrt']  (CF_raw=3.1970)
+    paymentservice                      ['rrt']  (CF_raw=3.1970)
+    emailservice                        ['rrt_max']  (CF_raw=3.1970)
+  Other anomalous entities:
+    [service] frontend                        ['response']
+    [pod]     recommendationservice-1         ['rrt_max']
+    [pod]     emailservice-2                  ['rrt_max']
+    [pod]     currencyservice-2               ['rrt']
+    [pod]     checkoutservice-2               ['request', 'response']
+    [pod]     checkoutservice-0               ['client_error', 'error']
+    [pod]     adservice-0                     ['client_error_ratio', 'error_ratio', 'response', 'timeout']
+    [pod]     paymentservice-1                ['rrt']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

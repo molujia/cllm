@@ -1,0 +1,55 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3183
+  #2  recommendationservice               fused_score=0.2712
+  #3  cartservice                         fused_score=0.2469
+  #4  currencyservice                     fused_score=0.2298
+  #5  paymentservice                      fused_score=0.1903
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'error', 'pod_memory_working_set_bytes', 'rrt']  (CF_raw=6.2877)
+    recommendationservice               ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=8.7183)
+    cartservice                         ['pod_cpu_usage', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'pod_processes', 'timeout']  (CF_raw=6.7977)
+    currencyservice                     ['pod_cpu_usage', 'pod_network_receive_packets', 'rrt', 'rrt_max']  (CF_raw=7.2625)
+    paymentservice                      ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=6.1556)
+  Other anomalous entities:
+    [service] emailservice                    ['rrt', 'rrt_max']
+    [service] redis-cart                      ['timeout']
+    [service] shippingservice                 ['rrt']
+    [pod]     adservice-0                     ['rrt']
+    [pod]     adservice-1                     ['pod_memory_working_set_bytes']
+    [pod]     adservice-2                     ['client_error', 'error']
+    [pod]     cartservice-0                   ['pod_cpu_usage', 'pod_processes']
+    [pod]     cartservice-1                   ['pod_cpu_usage', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'pod_processes', 'timeout']
+    [pod]     cartservice-2                   ['pod_cpu_usage', 'pod_network_transmit_packets', 'pod_processes']
+    [pod]     checkoutservice-2               ['pod_cpu_usage']
+    [pod]     currencyservice-0               ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     currencyservice-1               ['rrt']
+    [pod]     currencyservice-2               ['pod_cpu_usage', 'pod_network_receive_packets', 'rrt_max']
+    [pod]     emailservice-0                  ['rrt', 'rrt_max']
+    [pod]     emailservice-1                  ['rrt']
+    [pod]     emailservice-2                  ['rrt']
+    [pod]     frontend-1                      ['pod_cpu_usage']
+    [pod]     frontend-2                      ['pod_cpu_usage']
+    [pod]     paymentservice-1                ['rrt']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']
+    [pod]     productcatalogservice-0         ['pod_cpu_usage']
+    [pod]     productcatalogservice-2         ['pod_cpu_usage']
+    [pod]     recommendationservice-0         ['rrt']
+    [pod]     recommendationservice-2         ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'rrt_max']
+    [pod]     redis-cart-0                    ['pod_processes', 'timeout']
+    [pod]     shippingservice-0               ['pod_cpu_usage', 'rrt']
+    [pod]     shippingservice-1               ['rrt']
+    [pod]     tidb-tidb                       ['cpu_usage']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

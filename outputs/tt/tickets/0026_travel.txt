@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  travel                              fused_score=0.6584
+  #2  seat                                fused_score=0.4632
+  #3  train                               fused_score=0.3242
+  #4  admin-travel                        fused_score=0.3088
+  #5  food                                fused_score=0.3088
+       [alpha=0.618 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    travel                              ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    seat                                ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    train                               ['latency-90']  (CF_raw=0.3000)
+    admin-travel                        ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    food                                ['latency-50', 'latency-90']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] frontend                        ['latency-90']
+    [service] order                           ['mem']
+    [service] price                           ['mem']
+    [service] auth                            ['mem']
+    [service] station-food                    ['latency-90', 'mem']
+    [service] contacts                        ['latency-90']
+    [service] notification                    ['latency-50', 'latency-90']
+    [service] admin-user                      ['mem']
+    [service] preserve                        ['cpu']
+    [service] security                        ['latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

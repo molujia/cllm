@@ -1,0 +1,131 @@
+========================================================================
+  CLLM v4 — Final Answer
+========================================================================
+
+  Total: 96   Evaluated: 96   Skipped: 0
+
+------------------------------------------------------------------------
+  CF-CBN Hit Rate
+------------------------------------------------------------------------
+  Top-1 :   68/96  = 70.83%
+  Top-3 :   91/96  = 94.79%
+  Top-5 :   95/96  = 98.96%
+
+------------------------------------------------------------------------
+  LLM Workflows
+------------------------------------------------------------------------
+  WorkflowA :    0/96 = 0.00%
+  WorkflowB :    0/96 = 0.00%
+
+------------------------------------------------------------------------
+  Timing
+------------------------------------------------------------------------
+  CF-CBN  avg : 2.83 ms/case   total = 0.27 s
+  LLM     avg : 0.000 s/case   total = 0.00 s
+  Overall avg : 0.025 s/case   total = 2.41 s
+
+------------------------------------------------------------------------
+  Per-Case Detail
+------------------------------------------------------------------------
+     #   Sym   Rank   LLM  GT (all roots)                  Pred
+  ──────────────────────────────────────────────────────────────────────
+     0  [T3]      3  --    travel                          admin-travel
+     1  [OK]      1  --    train                           train
+     2  [T3]      2  --    train                           travel
+     3  [OK]      1  --    auth                            auth
+     4  [OK]      1  --    order                           order
+     5  [OK]      1  --    order                           order
+     6  [OK]      1  --    auth                            auth
+     7  [T5]      4  --    train                           travel
+     8  [T3]      2  --    auth                            frontend
+     9  [OK]      1  --    train                           train
+    10  [OK]      1  --    train                           train
+    11  [T3]      2  --    auth                            frontend
+    12  [OK]      1  --    route                           route
+    13  [OK]      1  --    train                           train
+    14  [T5]      4  --    route                           admin-travel
+    15  [OK]      1  --    travel                          travel
+    16  [T3]      3  --    route                           travel
+    17  [OK]      1  --    route                           route
+    18  [T5]      4  --    train                           travel
+    19  [OK]      1  --    order                           order
+    20  [OK]      1  --    route                           route
+    21  [OK]      1  --    train                           train
+    22  [T3]      2  --    route                           frontend
+    23  [OK]      1  --    order                           order
+    24  [OK]      1  --    travel                          travel
+    25  [T3]      3  --    train                           admin-travel
+    26  [OK]      1  --    travel                          travel
+    27  [T3]      3  --    auth                            assurance
+    28  [OK]      1  --    route                           route
+    29  [OK]      1  --    train                           train
+    30  [OK]      1  --    travel                          travel
+    31  [OK]      1  --    route                           route
+    32  [OK]      1  --    route                           route
+    33  [OK]      1  --    route                           route
+    34  [OK]      1  --    travel                          travel
+    35  [OK]      1  --    route                           route
+    36  [T3]      2  --    travel                          route
+    37  [T3]      2  --    auth                            train
+    38  [OK]      1  --    order                           order
+    39  [OK]      1  --    order                           order
+    40  [OK]      1  --    route                           route
+    41  [OK]      1  --    route                           route
+    42  [OK]      1  --    auth                            auth
+    43  [OK]      1  --    travel                          travel
+    44  [T3]      3  --    train                           travel
+    45  [OK]      1  --    route                           route
+    46  [OK]      1  --    auth                            auth
+    47  [OK]      1  --    order                           order
+    48  [OK]      1  --    travel                          travel
+    49  [OK]      1  --    route                           route
+    50  [OK]      1  --    auth                            auth
+    51  [OK]      1  --    auth                            auth
+    52  [OK]      1  --    route                           route
+    53  [T3]      2  --    train                           travel
+    54  [T3]      3  --    order                           route
+    55  [OK]      1  --    train                           train
+    56  [OK]      1  --    order                           order
+    57  [T3]      2  --    auth                            order
+    58  [T3]      3  --    auth                            train
+    59  [T3]      2  --    order                           route
+    60  [OK]      1  --    route                           route
+    61  [T3]      3  --    train                           auth
+    62  [OK]      1  --    travel                          travel
+    63  [OK]      1  --    auth                            auth
+    64  [OK]      1  --    train                           train
+    65  [OK]      1  --    route                           route
+    66  [OK]      1  --    travel                          travel
+    67  [OK]      1  --    order                           order
+    68  [OK]      1  --    auth                            auth
+    69  [OK]      1  --    travel                          travel
+    70  [OK]      1  --    train                           train
+    71  [OK]      1  --    travel                          travel
+    72  [OK]      1  --    route                           route
+    73  [NO]      7  --    travel                          food
+    74  [T3]      3  --    order                           inside-payment
+    75  [T3]      2  --    train                           travel
+    76  [OK]      1  --    travel                          travel
+    77  [OK]      1  --    train                           train
+    78  [OK]      1  --    order                           order
+    79  [OK]      1  --    order                           order
+    80  [T5]      4  --    travel                          frontend
+    81  [OK]      1  --    travel                          travel
+    82  [OK]      1  --    auth                            auth
+    83  [OK]      1  --    route                           route
+    84  [OK]      1  --    train                           train
+    85  [OK]      1  --    auth                            auth
+    86  [T3]      2  --    train                           travel
+    87  [T3]      2  --    travel                          frontend
+    88  [OK]      1  --    auth                            auth
+    89  [T3]      2  --    auth                            frontend
+    90  [OK]      1  --    order                           order
+    91  [OK]      1  --    order                           order
+    92  [OK]      1  --    order                           order
+    93  [OK]      1  --    auth                            auth
+    94  [OK]      1  --    auth                            auth
+    95  [T3]      2  --    travel                          route
+
+========================================================================
+  Top-1=70.83%  Top-3=94.79%  Top-5=98.96%  |  CF-CBN avg 2.8ms  LLM avg 0.00s
+========================================================================

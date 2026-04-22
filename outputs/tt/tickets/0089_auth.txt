@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  frontend                            fused_score=0.2296
+  #2  auth                                fused_score=0.2208
+  #3  admin-basic-info                    fused_score=0.2109
+  #4  train                               fused_score=0.1830
+  #5  route                               fused_score=0.1808
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    frontend                            ['error', 'latency-50', 'latency-90']  (CF_raw=3.6853)
+    auth                                ['cpu', 'latency-50', 'latency-90', 'mem']  (CF_raw=1.2000)
+    admin-basic-info                    ['cpu', 'error']  (CF_raw=3.3853)
+    train                               (no anomalous metrics)  (CF_raw=0.0000)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] order                           ['latency-90', 'mem']
+    [service] travel                          ['latency-90']
+    [service] price                           ['cpu', 'latency-50', 'latency-90', 'mem']
+    [service] station-food                    ['cpu']
+    [service] food                            ['latency-90']
+    [service] contacts                        ['latency-90']
+    [service] inside-payment                  ['mem']
+    [service] preserve                        ['cpu', 'latency-50']
+    [service] config                          ['mem']
+    [service] admin-travel                    ['latency-50', 'latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

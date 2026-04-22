@@ -1,0 +1,32 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm gc
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4452
+  #2  shippingservice                     fused_score=0.2544
+  #3  paymentservice                      fused_score=0.2535
+  #4  checkoutservice                     fused_score=0.1715
+  #5  redis-cart                          fused_score=0.1636
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['request', 'response', 'rrt']  (CF_raw=4.3506)
+    shippingservice                     ['request', 'response', 'rrt_max']  (CF_raw=4.3506)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=3.9234)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    redis-cart                          ['timeout']  (CF_raw=2.9676)
+  Other anomalous entities:
+    [pod]     shippingservice-0               ['rrt_max']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-1               ['request', 'response']
+    [pod]     frontend-1                      ['request', 'response']
+    [pod]     adservice-1                     ['request', 'response']
+    [pod]     redis-cart-0                    ['timeout']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

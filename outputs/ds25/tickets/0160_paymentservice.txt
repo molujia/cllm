@@ -1,0 +1,45 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : misconfiguration   |   Fault type: target port misconfig
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4143
+  #2  checkoutservice                     fused_score=0.1650
+  #3  emailservice                        fused_score=0.1298
+  #4  redis-cart                          fused_score=0.1155
+  #5  tidb-tikv                           fused_score=0.1154
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'error', 'rrt', 'rrt_max', 'timeout']  (CF_raw=11.3350)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    emailservice                        ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']  (CF_raw=5.7140)
+    redis-cart                          ['pod_memory_working_set_bytes', 'timeout']  (CF_raw=5.1281)
+    tidb-tikv                           ['read_mbps', 'write_wal_mbps']  (CF_raw=0.6000)
+  Other anomalous entities:
+    [service] frontend                        ['error', 'server_error']
+    [service] paymentservice                  ['request', 'response']
+    [pod]     adservice-0                     ['client_error', 'error', 'rrt_max', 'timeout']
+    [pod]     adservice-2                     ['client_error', 'error', 'rrt', 'rrt_max', 'timeout']
+    [pod]     cartservice-0                   ['request', 'response']
+    [pod]     cartservice-1                   ['request', 'response']
+    [pod]     cartservice-2                   ['timeout']
+    [pod]     emailservice-0                  ['pod_network_receive_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     emailservice-1                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     emailservice-2                  ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     frontend-0                      ['error', 'server_error']
+    [pod]     frontend-1                      ['error', 'server_error']
+    [pod]     frontend-2                      ['error', 'server_error']
+    [pod]     paymentservice-0                ['request', 'response']
+    [pod]     paymentservice-1                ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     paymentservice-2                ['request', 'response']
+    [pod]     redis-cart-0                    ['pod_memory_working_set_bytes', 'timeout']
+    [pod]     shippingservice-0               ['request', 'response']
+    [pod]     tidb-tikv                       ['read_mbps', 'write_wal_mbps']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,3097 @@
+[
+  {
+    "name": "alpha_fixed_0.0",
+    "label": "α=0 (CBN only)",
+    "description": "α=0 pure CBN baseline (no CF contribution)",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 2,
+        "top3": 4,
+        "top5": 5,
+        "top1_rate": 0.2,
+        "top3_rate": 0.4,
+        "top5_rate": 0.5
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 6,
+        "top3": 10,
+        "top5": 13,
+        "top1_rate": 0.3,
+        "top3_rate": 0.5,
+        "top5_rate": 0.65
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 12,
+        "top3": 17,
+        "top5": 21,
+        "top1_rate": 0.4,
+        "top3_rate": 0.5667,
+        "top5_rate": 0.7
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 15,
+        "top3": 22,
+        "top5": 27,
+        "top1_rate": 0.375,
+        "top3_rate": 0.55,
+        "top5_rate": 0.675
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 18,
+        "top3": 28,
+        "top5": 35,
+        "top1_rate": 0.36,
+        "top3_rate": 0.56,
+        "top5_rate": 0.7
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 21,
+        "top3": 33,
+        "top5": 41,
+        "top1_rate": 0.35,
+        "top3_rate": 0.55,
+        "top5_rate": 0.6833
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 24,
+        "top3": 41,
+        "top5": 50,
+        "top1_rate": 0.3429,
+        "top3_rate": 0.5857,
+        "top5_rate": 0.7143
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 28,
+        "top3": 49,
+        "top5": 59,
+        "top1_rate": 0.35,
+        "top3_rate": 0.6125,
+        "top5_rate": 0.7375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 32,
+        "top3": 55,
+        "top5": 67,
+        "top1_rate": 0.3556,
+        "top3_rate": 0.6111,
+        "top5_rate": 0.7444
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 34,
+        "top3": 61,
+        "top5": 74,
+        "top1_rate": 0.34,
+        "top3_rate": 0.61,
+        "top5_rate": 0.74
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 37,
+        "top3": 67,
+        "top5": 81,
+        "top1_rate": 0.3364,
+        "top3_rate": 0.6091,
+        "top5_rate": 0.7364
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 39,
+        "top3": 72,
+        "top5": 88,
+        "top1_rate": 0.325,
+        "top3_rate": 0.6,
+        "top5_rate": 0.7333
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 44,
+        "top3": 78,
+        "top5": 97,
+        "top1_rate": 0.3385,
+        "top3_rate": 0.6,
+        "top5_rate": 0.7462
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 47,
+        "top3": 86,
+        "top5": 105,
+        "top1_rate": 0.3357,
+        "top3_rate": 0.6143,
+        "top5_rate": 0.75
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 50,
+        "top3": 91,
+        "top5": 111,
+        "top1_rate": 0.3333,
+        "top3_rate": 0.6067,
+        "top5_rate": 0.74
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 55,
+        "top3": 99,
+        "top5": 120,
+        "top1_rate": 0.3438,
+        "top3_rate": 0.6188,
+        "top5_rate": 0.75
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 59,
+        "top3": 105,
+        "top5": 129,
+        "top1_rate": 0.3471,
+        "top3_rate": 0.6176,
+        "top5_rate": 0.7588
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 63,
+        "top3": 113,
+        "top5": 138,
+        "top1_rate": 0.35,
+        "top3_rate": 0.6278,
+        "top5_rate": 0.7667
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 64,
+        "top3": 118,
+        "top5": 143,
+        "top1_rate": 0.3368,
+        "top3_rate": 0.6211,
+        "top5_rate": 0.7526
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 69,
+        "top3": 126,
+        "top5": 152,
+        "top1_rate": 0.345,
+        "top3_rate": 0.63,
+        "top5_rate": 0.76
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 72,
+        "top3": 132,
+        "top5": 158,
+        "top1_rate": 0.3429,
+        "top3_rate": 0.6286,
+        "top5_rate": 0.7524
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 78,
+        "top3": 141,
+        "top5": 167,
+        "top1_rate": 0.3545,
+        "top3_rate": 0.6409,
+        "top5_rate": 0.7591
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 83,
+        "top3": 148,
+        "top5": 175,
+        "top1_rate": 0.3609,
+        "top3_rate": 0.6435,
+        "top5_rate": 0.7609
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 87,
+        "top3": 155,
+        "top5": 183,
+        "top1_rate": 0.3625,
+        "top3_rate": 0.6458,
+        "top5_rate": 0.7625
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 88,
+        "top3": 160,
+        "top5": 190,
+        "top1_rate": 0.352,
+        "top3_rate": 0.64,
+        "top5_rate": 0.76
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 92,
+        "top3": 166,
+        "top5": 196,
+        "top1_rate": 0.3538,
+        "top3_rate": 0.6385,
+        "top5_rate": 0.7538
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 97,
+        "top3": 173,
+        "top5": 205,
+        "top1_rate": 0.3593,
+        "top3_rate": 0.6407,
+        "top5_rate": 0.7593
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 99,
+        "top3": 179,
+        "top5": 213,
+        "top1_rate": 0.3536,
+        "top3_rate": 0.6393,
+        "top5_rate": 0.7607
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 102,
+        "top3": 185,
+        "top5": 223,
+        "top1_rate": 0.3517,
+        "top3_rate": 0.6379,
+        "top5_rate": 0.769
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 105,
+        "top3": 191,
+        "top5": 231,
+        "top1_rate": 0.35,
+        "top3_rate": 0.6367,
+        "top5_rate": 0.77
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 112,
+        "top3": 198,
+        "top5": 238,
+        "top1_rate": 0.3613,
+        "top3_rate": 0.6387,
+        "top5_rate": 0.7677
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 114,
+        "top3": 204,
+        "top5": 245,
+        "top1_rate": 0.3585,
+        "top3_rate": 0.6415,
+        "top5_rate": 0.7704
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 114,
+      "top3": 204,
+      "top5": 245,
+      "top1_rate": 0.3585,
+      "top3_rate": 0.6415,
+      "top5_rate": 0.7704
+    }
+  },
+  {
+    "name": "alpha_fixed_1.0",
+    "label": "α=1.0 (CF only)",
+    "description": "CounterfactualCBN ",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 5,
+        "top3": 9,
+        "top5": 9,
+        "top1_rate": 0.5,
+        "top3_rate": 0.9,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 11,
+        "top3": 16,
+        "top5": 17,
+        "top1_rate": 0.55,
+        "top3_rate": 0.8,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 12,
+        "top3": 23,
+        "top5": 25,
+        "top1_rate": 0.4,
+        "top3_rate": 0.7667,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 18,
+        "top3": 30,
+        "top5": 33,
+        "top1_rate": 0.45,
+        "top3_rate": 0.75,
+        "top5_rate": 0.825
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 22,
+        "top3": 37,
+        "top5": 42,
+        "top1_rate": 0.44,
+        "top3_rate": 0.74,
+        "top5_rate": 0.84
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 25,
+        "top3": 40,
+        "top5": 46,
+        "top1_rate": 0.4167,
+        "top3_rate": 0.6667,
+        "top5_rate": 0.7667
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 32,
+        "top3": 50,
+        "top5": 56,
+        "top1_rate": 0.4571,
+        "top3_rate": 0.7143,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 37,
+        "top3": 58,
+        "top5": 65,
+        "top1_rate": 0.4625,
+        "top3_rate": 0.725,
+        "top5_rate": 0.8125
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 42,
+        "top3": 65,
+        "top5": 72,
+        "top1_rate": 0.4667,
+        "top3_rate": 0.7222,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 46,
+        "top3": 71,
+        "top5": 79,
+        "top1_rate": 0.46,
+        "top3_rate": 0.71,
+        "top5_rate": 0.79
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 50,
+        "top3": 79,
+        "top5": 87,
+        "top1_rate": 0.4545,
+        "top3_rate": 0.7182,
+        "top5_rate": 0.7909
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 54,
+        "top3": 85,
+        "top5": 94,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7083,
+        "top5_rate": 0.7833
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 58,
+        "top3": 94,
+        "top5": 104,
+        "top1_rate": 0.4462,
+        "top3_rate": 0.7231,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 63,
+        "top3": 101,
+        "top5": 113,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7214,
+        "top5_rate": 0.8071
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 67,
+        "top3": 106,
+        "top5": 119,
+        "top1_rate": 0.4467,
+        "top3_rate": 0.7067,
+        "top5_rate": 0.7933
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 73,
+        "top3": 113,
+        "top5": 127,
+        "top1_rate": 0.4562,
+        "top3_rate": 0.7063,
+        "top5_rate": 0.7937
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 77,
+        "top3": 122,
+        "top5": 137,
+        "top1_rate": 0.4529,
+        "top3_rate": 0.7176,
+        "top5_rate": 0.8059
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 80,
+        "top3": 127,
+        "top5": 144,
+        "top1_rate": 0.4444,
+        "top3_rate": 0.7056,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 82,
+        "top3": 131,
+        "top5": 151,
+        "top1_rate": 0.4316,
+        "top3_rate": 0.6895,
+        "top5_rate": 0.7947
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 89,
+        "top3": 139,
+        "top5": 160,
+        "top1_rate": 0.445,
+        "top3_rate": 0.695,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 93,
+        "top3": 147,
+        "top5": 168,
+        "top1_rate": 0.4429,
+        "top3_rate": 0.7,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 97,
+        "top3": 154,
+        "top5": 177,
+        "top1_rate": 0.4409,
+        "top3_rate": 0.7,
+        "top5_rate": 0.8045
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 101,
+        "top3": 160,
+        "top5": 184,
+        "top1_rate": 0.4391,
+        "top3_rate": 0.6957,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 107,
+        "top3": 168,
+        "top5": 192,
+        "top1_rate": 0.4458,
+        "top3_rate": 0.7,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 112,
+        "top3": 176,
+        "top5": 200,
+        "top1_rate": 0.448,
+        "top3_rate": 0.704,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 115,
+        "top3": 184,
+        "top5": 208,
+        "top1_rate": 0.4423,
+        "top3_rate": 0.7077,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 121,
+        "top3": 191,
+        "top5": 215,
+        "top1_rate": 0.4481,
+        "top3_rate": 0.7074,
+        "top5_rate": 0.7963
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 126,
+        "top3": 199,
+        "top5": 223,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7107,
+        "top5_rate": 0.7964
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 134,
+        "top3": 208,
+        "top5": 232,
+        "top1_rate": 0.4621,
+        "top3_rate": 0.7172,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 136,
+        "top3": 216,
+        "top5": 241,
+        "top1_rate": 0.4533,
+        "top3_rate": 0.72,
+        "top5_rate": 0.8033
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 142,
+        "top3": 225,
+        "top5": 250,
+        "top1_rate": 0.4581,
+        "top3_rate": 0.7258,
+        "top5_rate": 0.8065
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 144,
+        "top3": 231,
+        "top5": 257,
+        "top1_rate": 0.4528,
+        "top3_rate": 0.7264,
+        "top5_rate": 0.8082
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 144,
+      "top3": 231,
+      "top5": 257,
+      "top1_rate": 0.4528,
+      "top3_rate": 0.7264,
+      "top5_rate": 0.8082
+    }
+  },
+  {
+    "name": "alpha_fixed_0.5",
+    "label": "α=0.5 (static mix)",
+    "description": "α=0.5 ",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 4,
+        "top3": 8,
+        "top5": 9,
+        "top1_rate": 0.4,
+        "top3_rate": 0.8,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 15,
+        "top5": 17,
+        "top1_rate": 0.5,
+        "top3_rate": 0.75,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 12,
+        "top3": 21,
+        "top5": 27,
+        "top1_rate": 0.4,
+        "top3_rate": 0.7,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 17,
+        "top3": 28,
+        "top5": 35,
+        "top1_rate": 0.425,
+        "top3_rate": 0.7,
+        "top5_rate": 0.875
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 21,
+        "top3": 36,
+        "top5": 45,
+        "top1_rate": 0.42,
+        "top3_rate": 0.72,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 24,
+        "top3": 39,
+        "top5": 49,
+        "top1_rate": 0.4,
+        "top3_rate": 0.65,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 31,
+        "top3": 49,
+        "top5": 59,
+        "top1_rate": 0.4429,
+        "top3_rate": 0.7,
+        "top5_rate": 0.8429
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 37,
+        "top3": 58,
+        "top5": 68,
+        "top1_rate": 0.4625,
+        "top3_rate": 0.725,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 42,
+        "top3": 65,
+        "top5": 75,
+        "top1_rate": 0.4667,
+        "top3_rate": 0.7222,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 46,
+        "top3": 71,
+        "top5": 82,
+        "top1_rate": 0.46,
+        "top3_rate": 0.71,
+        "top5_rate": 0.82
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 50,
+        "top3": 79,
+        "top5": 90,
+        "top1_rate": 0.4545,
+        "top3_rate": 0.7182,
+        "top5_rate": 0.8182
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 54,
+        "top3": 85,
+        "top5": 96,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7083,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 59,
+        "top3": 95,
+        "top5": 106,
+        "top1_rate": 0.4538,
+        "top3_rate": 0.7308,
+        "top5_rate": 0.8154
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 64,
+        "top3": 104,
+        "top5": 115,
+        "top1_rate": 0.4571,
+        "top3_rate": 0.7429,
+        "top5_rate": 0.8214
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 69,
+        "top3": 109,
+        "top5": 121,
+        "top1_rate": 0.46,
+        "top3_rate": 0.7267,
+        "top5_rate": 0.8067
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 75,
+        "top3": 116,
+        "top5": 129,
+        "top1_rate": 0.4688,
+        "top3_rate": 0.725,
+        "top5_rate": 0.8063
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 79,
+        "top3": 125,
+        "top5": 139,
+        "top1_rate": 0.4647,
+        "top3_rate": 0.7353,
+        "top5_rate": 0.8176
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 83,
+        "top3": 131,
+        "top5": 146,
+        "top1_rate": 0.4611,
+        "top3_rate": 0.7278,
+        "top5_rate": 0.8111
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 86,
+        "top3": 136,
+        "top5": 152,
+        "top1_rate": 0.4526,
+        "top3_rate": 0.7158,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 92,
+        "top3": 145,
+        "top5": 161,
+        "top1_rate": 0.46,
+        "top3_rate": 0.725,
+        "top5_rate": 0.805
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 95,
+        "top3": 153,
+        "top5": 169,
+        "top1_rate": 0.4524,
+        "top3_rate": 0.7286,
+        "top5_rate": 0.8048
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 99,
+        "top3": 160,
+        "top5": 178,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7273,
+        "top5_rate": 0.8091
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 104,
+        "top3": 168,
+        "top5": 186,
+        "top1_rate": 0.4522,
+        "top3_rate": 0.7304,
+        "top5_rate": 0.8087
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 110,
+        "top3": 176,
+        "top5": 194,
+        "top1_rate": 0.4583,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8083
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 115,
+        "top3": 184,
+        "top5": 202,
+        "top1_rate": 0.46,
+        "top3_rate": 0.736,
+        "top5_rate": 0.808
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 119,
+        "top3": 192,
+        "top5": 211,
+        "top1_rate": 0.4577,
+        "top3_rate": 0.7385,
+        "top5_rate": 0.8115
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 125,
+        "top3": 199,
+        "top5": 218,
+        "top1_rate": 0.463,
+        "top3_rate": 0.737,
+        "top5_rate": 0.8074
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 130,
+        "top3": 207,
+        "top5": 226,
+        "top1_rate": 0.4643,
+        "top3_rate": 0.7393,
+        "top5_rate": 0.8071
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 138,
+        "top3": 216,
+        "top5": 235,
+        "top1_rate": 0.4759,
+        "top3_rate": 0.7448,
+        "top5_rate": 0.8103
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 140,
+        "top3": 225,
+        "top5": 245,
+        "top1_rate": 0.4667,
+        "top3_rate": 0.75,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 146,
+        "top3": 234,
+        "top5": 254,
+        "top1_rate": 0.471,
+        "top3_rate": 0.7548,
+        "top5_rate": 0.8194
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 147,
+        "top3": 240,
+        "top5": 261,
+        "top1_rate": 0.4623,
+        "top3_rate": 0.7547,
+        "top5_rate": 0.8208
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 147,
+      "top3": 240,
+      "top5": 261,
+      "top1_rate": 0.4623,
+      "top3_rate": 0.7547,
+      "top5_rate": 0.8208
+    }
+  },
+  {
+    "name": "alpha_fixed_0.7",
+    "label": "α=0.7 (static, CF-biased)",
+    "description": " CF α=0.7 ",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 4,
+        "top3": 8,
+        "top5": 9,
+        "top1_rate": 0.4,
+        "top3_rate": 0.8,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 15,
+        "top5": 17,
+        "top1_rate": 0.5,
+        "top3_rate": 0.75,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 11,
+        "top3": 21,
+        "top5": 26,
+        "top1_rate": 0.3667,
+        "top3_rate": 0.7,
+        "top5_rate": 0.8667
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 16,
+        "top3": 28,
+        "top5": 34,
+        "top1_rate": 0.4,
+        "top3_rate": 0.7,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 20,
+        "top3": 36,
+        "top5": 44,
+        "top1_rate": 0.4,
+        "top3_rate": 0.72,
+        "top5_rate": 0.88
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 23,
+        "top3": 39,
+        "top5": 48,
+        "top1_rate": 0.3833,
+        "top3_rate": 0.65,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 30,
+        "top3": 49,
+        "top5": 58,
+        "top1_rate": 0.4286,
+        "top3_rate": 0.7,
+        "top5_rate": 0.8286
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 35,
+        "top3": 58,
+        "top5": 67,
+        "top1_rate": 0.4375,
+        "top3_rate": 0.725,
+        "top5_rate": 0.8375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 40,
+        "top3": 65,
+        "top5": 74,
+        "top1_rate": 0.4444,
+        "top3_rate": 0.7222,
+        "top5_rate": 0.8222
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 44,
+        "top3": 71,
+        "top5": 82,
+        "top1_rate": 0.44,
+        "top3_rate": 0.71,
+        "top5_rate": 0.82
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 48,
+        "top3": 79,
+        "top5": 90,
+        "top1_rate": 0.4364,
+        "top3_rate": 0.7182,
+        "top5_rate": 0.8182
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 52,
+        "top3": 85,
+        "top5": 96,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7083,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 56,
+        "top3": 94,
+        "top5": 106,
+        "top1_rate": 0.4308,
+        "top3_rate": 0.7231,
+        "top5_rate": 0.8154
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 61,
+        "top3": 102,
+        "top5": 115,
+        "top1_rate": 0.4357,
+        "top3_rate": 0.7286,
+        "top5_rate": 0.8214
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 65,
+        "top3": 107,
+        "top5": 121,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7133,
+        "top5_rate": 0.8067
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 71,
+        "top3": 114,
+        "top5": 129,
+        "top1_rate": 0.4437,
+        "top3_rate": 0.7125,
+        "top5_rate": 0.8063
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 75,
+        "top3": 123,
+        "top5": 139,
+        "top1_rate": 0.4412,
+        "top3_rate": 0.7235,
+        "top5_rate": 0.8176
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 78,
+        "top3": 129,
+        "top5": 146,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7167,
+        "top5_rate": 0.8111
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 81,
+        "top3": 134,
+        "top5": 153,
+        "top1_rate": 0.4263,
+        "top3_rate": 0.7053,
+        "top5_rate": 0.8053
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 88,
+        "top3": 143,
+        "top5": 162,
+        "top1_rate": 0.44,
+        "top3_rate": 0.715,
+        "top5_rate": 0.81
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 91,
+        "top3": 151,
+        "top5": 170,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.719,
+        "top5_rate": 0.8095
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 95,
+        "top3": 159,
+        "top5": 179,
+        "top1_rate": 0.4318,
+        "top3_rate": 0.7227,
+        "top5_rate": 0.8136
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 99,
+        "top3": 167,
+        "top5": 187,
+        "top1_rate": 0.4304,
+        "top3_rate": 0.7261,
+        "top5_rate": 0.813
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 105,
+        "top3": 175,
+        "top5": 195,
+        "top1_rate": 0.4375,
+        "top3_rate": 0.7292,
+        "top5_rate": 0.8125
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 110,
+        "top3": 183,
+        "top5": 203,
+        "top1_rate": 0.44,
+        "top3_rate": 0.732,
+        "top5_rate": 0.812
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 113,
+        "top3": 191,
+        "top5": 211,
+        "top1_rate": 0.4346,
+        "top3_rate": 0.7346,
+        "top5_rate": 0.8115
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 119,
+        "top3": 198,
+        "top5": 218,
+        "top1_rate": 0.4407,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8074
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 124,
+        "top3": 206,
+        "top5": 226,
+        "top1_rate": 0.4429,
+        "top3_rate": 0.7357,
+        "top5_rate": 0.8071
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 132,
+        "top3": 215,
+        "top5": 235,
+        "top1_rate": 0.4552,
+        "top3_rate": 0.7414,
+        "top5_rate": 0.8103
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 134,
+        "top3": 223,
+        "top5": 245,
+        "top1_rate": 0.4467,
+        "top3_rate": 0.7433,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 140,
+        "top3": 232,
+        "top5": 254,
+        "top1_rate": 0.4516,
+        "top3_rate": 0.7484,
+        "top5_rate": 0.8194
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 142,
+        "top3": 238,
+        "top5": 261,
+        "top1_rate": 0.4465,
+        "top3_rate": 0.7484,
+        "top5_rate": 0.8208
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 142,
+      "top3": 238,
+      "top5": 261,
+      "top1_rate": 0.4465,
+      "top3_rate": 0.7484,
+      "top5_rate": 0.8208
+    }
+  },
+  {
+    "name": "alpha_dynamic_v4",
+    "label": "α dynamic v4 (1.0→0.20, legacy)",
+    "description": "v4 legacy: exponential decay 1.0->0.20",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 4,
+        "top3": 9,
+        "top5": 9,
+        "top1_rate": 0.4,
+        "top3_rate": 0.9,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 16,
+        "top5": 17,
+        "top1_rate": 0.5,
+        "top3_rate": 0.8,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 11,
+        "top3": 22,
+        "top5": 26,
+        "top1_rate": 0.3667,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8667
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 16,
+        "top3": 29,
+        "top5": 34,
+        "top1_rate": 0.4,
+        "top3_rate": 0.725,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 20,
+        "top3": 37,
+        "top5": 44,
+        "top1_rate": 0.4,
+        "top3_rate": 0.74,
+        "top5_rate": 0.88
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 23,
+        "top3": 40,
+        "top5": 49,
+        "top1_rate": 0.3833,
+        "top3_rate": 0.6667,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 30,
+        "top3": 50,
+        "top5": 59,
+        "top1_rate": 0.4286,
+        "top3_rate": 0.7143,
+        "top5_rate": 0.8429
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 36,
+        "top3": 59,
+        "top5": 68,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7375,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 41,
+        "top3": 66,
+        "top5": 75,
+        "top1_rate": 0.4556,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 44,
+        "top3": 73,
+        "top5": 82,
+        "top1_rate": 0.44,
+        "top3_rate": 0.73,
+        "top5_rate": 0.82
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 48,
+        "top3": 81,
+        "top5": 91,
+        "top1_rate": 0.4364,
+        "top3_rate": 0.7364,
+        "top5_rate": 0.8273
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 52,
+        "top3": 87,
+        "top5": 97,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.725,
+        "top5_rate": 0.8083
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 58,
+        "top3": 96,
+        "top5": 106,
+        "top1_rate": 0.4462,
+        "top3_rate": 0.7385,
+        "top5_rate": 0.8154
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 64,
+        "top3": 104,
+        "top5": 115,
+        "top1_rate": 0.4571,
+        "top3_rate": 0.7429,
+        "top5_rate": 0.8214
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 69,
+        "top3": 110,
+        "top5": 121,
+        "top1_rate": 0.46,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8067
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 74,
+        "top3": 117,
+        "top5": 129,
+        "top1_rate": 0.4625,
+        "top3_rate": 0.7312,
+        "top5_rate": 0.8063
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 80,
+        "top3": 126,
+        "top5": 139,
+        "top1_rate": 0.4706,
+        "top3_rate": 0.7412,
+        "top5_rate": 0.8176
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 86,
+        "top3": 133,
+        "top5": 147,
+        "top1_rate": 0.4778,
+        "top3_rate": 0.7389,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 89,
+        "top3": 138,
+        "top5": 153,
+        "top1_rate": 0.4684,
+        "top3_rate": 0.7263,
+        "top5_rate": 0.8053
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 95,
+        "top3": 147,
+        "top5": 162,
+        "top1_rate": 0.475,
+        "top3_rate": 0.735,
+        "top5_rate": 0.81
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 98,
+        "top3": 155,
+        "top5": 170,
+        "top1_rate": 0.4667,
+        "top3_rate": 0.7381,
+        "top5_rate": 0.8095
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 106,
+        "top3": 164,
+        "top5": 179,
+        "top1_rate": 0.4818,
+        "top3_rate": 0.7455,
+        "top5_rate": 0.8136
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 111,
+        "top3": 173,
+        "top5": 188,
+        "top1_rate": 0.4826,
+        "top3_rate": 0.7522,
+        "top5_rate": 0.8174
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 119,
+        "top3": 181,
+        "top5": 196,
+        "top1_rate": 0.4958,
+        "top3_rate": 0.7542,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 122,
+        "top3": 189,
+        "top5": 204,
+        "top1_rate": 0.488,
+        "top3_rate": 0.756,
+        "top5_rate": 0.816
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 128,
+        "top3": 198,
+        "top5": 213,
+        "top1_rate": 0.4923,
+        "top3_rate": 0.7615,
+        "top5_rate": 0.8192
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 135,
+        "top3": 205,
+        "top5": 220,
+        "top1_rate": 0.5,
+        "top3_rate": 0.7593,
+        "top5_rate": 0.8148
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 139,
+        "top3": 213,
+        "top5": 228,
+        "top1_rate": 0.4964,
+        "top3_rate": 0.7607,
+        "top5_rate": 0.8143
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 146,
+        "top3": 222,
+        "top5": 237,
+        "top1_rate": 0.5034,
+        "top3_rate": 0.7655,
+        "top5_rate": 0.8172
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 152,
+        "top3": 230,
+        "top5": 247,
+        "top1_rate": 0.5067,
+        "top3_rate": 0.7667,
+        "top5_rate": 0.8233
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 159,
+        "top3": 239,
+        "top5": 257,
+        "top1_rate": 0.5129,
+        "top3_rate": 0.771,
+        "top5_rate": 0.829
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 160,
+        "top3": 245,
+        "top5": 264,
+        "top1_rate": 0.5031,
+        "top3_rate": 0.7704,
+        "top5_rate": 0.8302
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 160,
+      "top3": 245,
+      "top5": 264,
+      "top1_rate": 0.5031,
+      "top3_rate": 0.7704,
+      "top5_rate": 0.8302
+    }
+  },
+  {
+    "name": "alpha_adaptive_v5",
+    "label": "α adaptive (CLLM v5, default)",
+    "description": "v5 adaptive: bisection search every 30 cases",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 4,
+        "top3": 9,
+        "top5": 9,
+        "top1_rate": 0.4,
+        "top3_rate": 0.9,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 16,
+        "top5": 17,
+        "top1_rate": 0.5,
+        "top3_rate": 0.8,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 11,
+        "top3": 22,
+        "top5": 26,
+        "top1_rate": 0.3667,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8667
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 14,
+        "top3": 29,
+        "top5": 34,
+        "top1_rate": 0.35,
+        "top3_rate": 0.725,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 18,
+        "top3": 38,
+        "top5": 43,
+        "top1_rate": 0.36,
+        "top3_rate": 0.76,
+        "top5_rate": 0.86
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 21,
+        "top3": 43,
+        "top5": 48,
+        "top1_rate": 0.35,
+        "top3_rate": 0.7167,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 27,
+        "top3": 53,
+        "top5": 58,
+        "top1_rate": 0.3857,
+        "top3_rate": 0.7571,
+        "top5_rate": 0.8286
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 34,
+        "top3": 62,
+        "top5": 67,
+        "top1_rate": 0.425,
+        "top3_rate": 0.775,
+        "top5_rate": 0.8375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 39,
+        "top3": 69,
+        "top5": 74,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7667,
+        "top5_rate": 0.8222
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 43,
+        "top3": 74,
+        "top5": 82,
+        "top1_rate": 0.43,
+        "top3_rate": 0.74,
+        "top5_rate": 0.82
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 47,
+        "top3": 82,
+        "top5": 91,
+        "top1_rate": 0.4273,
+        "top3_rate": 0.7455,
+        "top5_rate": 0.8273
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 51,
+        "top3": 88,
+        "top5": 98,
+        "top1_rate": 0.425,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 57,
+        "top3": 97,
+        "top5": 107,
+        "top1_rate": 0.4385,
+        "top3_rate": 0.7462,
+        "top5_rate": 0.8231
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 63,
+        "top3": 105,
+        "top5": 116,
+        "top1_rate": 0.45,
+        "top3_rate": 0.75,
+        "top5_rate": 0.8286
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 68,
+        "top3": 111,
+        "top5": 122,
+        "top1_rate": 0.4533,
+        "top3_rate": 0.74,
+        "top5_rate": 0.8133
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 73,
+        "top3": 118,
+        "top5": 130,
+        "top1_rate": 0.4562,
+        "top3_rate": 0.7375,
+        "top5_rate": 0.8125
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 79,
+        "top3": 126,
+        "top5": 140,
+        "top1_rate": 0.4647,
+        "top3_rate": 0.7412,
+        "top5_rate": 0.8235
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 84,
+        "top3": 133,
+        "top5": 148,
+        "top1_rate": 0.4667,
+        "top3_rate": 0.7389,
+        "top5_rate": 0.8222
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 87,
+        "top3": 138,
+        "top5": 154,
+        "top1_rate": 0.4579,
+        "top3_rate": 0.7263,
+        "top5_rate": 0.8105
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 93,
+        "top3": 147,
+        "top5": 163,
+        "top1_rate": 0.465,
+        "top3_rate": 0.735,
+        "top5_rate": 0.815
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 97,
+        "top3": 155,
+        "top5": 171,
+        "top1_rate": 0.4619,
+        "top3_rate": 0.7381,
+        "top5_rate": 0.8143
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 105,
+        "top3": 164,
+        "top5": 180,
+        "top1_rate": 0.4773,
+        "top3_rate": 0.7455,
+        "top5_rate": 0.8182
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 110,
+        "top3": 172,
+        "top5": 188,
+        "top1_rate": 0.4783,
+        "top3_rate": 0.7478,
+        "top5_rate": 0.8174
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 116,
+        "top3": 180,
+        "top5": 196,
+        "top1_rate": 0.4833,
+        "top3_rate": 0.75,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 120,
+        "top3": 188,
+        "top5": 204,
+        "top1_rate": 0.48,
+        "top3_rate": 0.752,
+        "top5_rate": 0.816
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 126,
+        "top3": 196,
+        "top5": 213,
+        "top1_rate": 0.4846,
+        "top3_rate": 0.7538,
+        "top5_rate": 0.8192
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 133,
+        "top3": 203,
+        "top5": 220,
+        "top1_rate": 0.4926,
+        "top3_rate": 0.7519,
+        "top5_rate": 0.8148
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 137,
+        "top3": 211,
+        "top5": 228,
+        "top1_rate": 0.4893,
+        "top3_rate": 0.7536,
+        "top5_rate": 0.8143
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 145,
+        "top3": 220,
+        "top5": 237,
+        "top1_rate": 0.5,
+        "top3_rate": 0.7586,
+        "top5_rate": 0.8172
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 150,
+        "top3": 228,
+        "top5": 247,
+        "top1_rate": 0.5,
+        "top3_rate": 0.76,
+        "top5_rate": 0.8233
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 156,
+        "top3": 237,
+        "top5": 256,
+        "top1_rate": 0.5032,
+        "top3_rate": 0.7645,
+        "top5_rate": 0.8258
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 157,
+        "top3": 243,
+        "top5": 263,
+        "top1_rate": 0.4937,
+        "top3_rate": 0.7642,
+        "top5_rate": 0.827
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 157,
+      "top3": 243,
+      "top5": 263,
+      "top1_rate": 0.4937,
+      "top3_rate": 0.7642,
+      "top5_rate": 0.827
+    },
+    "alpha_log": [
+      {
+        "total": 30,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.8333,
+        "window_size": 30
+      },
+      {
+        "total": 60,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7,
+        "window_size": 60
+      },
+      {
+        "total": 90,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7167,
+        "window_size": 60
+      },
+      {
+        "total": 120,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.75,
+        "window_size": 60
+      },
+      {
+        "total": 150,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7,
+        "window_size": 60
+      },
+      {
+        "total": 180,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7167,
+        "window_size": 60
+      },
+      {
+        "total": 210,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.6833,
+        "window_size": 60
+      },
+      {
+        "total": 240,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7333,
+        "window_size": 60
+      },
+      {
+        "total": 270,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7667,
+        "window_size": 60
+      },
+      {
+        "total": 300,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.7,
+        "window_size": 60
+      }
+    ]
+  },
+  {
+    "name": "alpha_rag",
+    "label": "alpha RAG local-BoW (1-cosine_sim)",
+    "description": "RAG(bow): alpha = 1 - cosine_sim, local BoW encoder",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 5,
+        "top3": 9,
+        "top5": 9,
+        "top1_rate": 0.5,
+        "top3_rate": 0.9,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 11,
+        "top3": 16,
+        "top5": 17,
+        "top1_rate": 0.55,
+        "top3_rate": 0.8,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 15,
+        "top3": 23,
+        "top5": 27,
+        "top1_rate": 0.5,
+        "top3_rate": 0.7667,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 18,
+        "top3": 30,
+        "top5": 35,
+        "top1_rate": 0.45,
+        "top3_rate": 0.75,
+        "top5_rate": 0.875
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 23,
+        "top3": 39,
+        "top5": 44,
+        "top1_rate": 0.46,
+        "top3_rate": 0.78,
+        "top5_rate": 0.88
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 25,
+        "top3": 44,
+        "top5": 49,
+        "top1_rate": 0.4167,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8167
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 32,
+        "top3": 54,
+        "top5": 59,
+        "top1_rate": 0.4571,
+        "top3_rate": 0.7714,
+        "top5_rate": 0.8429
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 40,
+        "top3": 63,
+        "top5": 68,
+        "top1_rate": 0.5,
+        "top3_rate": 0.7875,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 45,
+        "top3": 69,
+        "top5": 75,
+        "top1_rate": 0.5,
+        "top3_rate": 0.7667,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 49,
+        "top3": 75,
+        "top5": 83,
+        "top1_rate": 0.49,
+        "top3_rate": 0.75,
+        "top5_rate": 0.83
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 53,
+        "top3": 83,
+        "top5": 92,
+        "top1_rate": 0.4818,
+        "top3_rate": 0.7545,
+        "top5_rate": 0.8364
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 55,
+        "top3": 89,
+        "top5": 99,
+        "top1_rate": 0.4583,
+        "top3_rate": 0.7417,
+        "top5_rate": 0.825
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 61,
+        "top3": 98,
+        "top5": 108,
+        "top1_rate": 0.4692,
+        "top3_rate": 0.7538,
+        "top5_rate": 0.8308
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 67,
+        "top3": 107,
+        "top5": 117,
+        "top1_rate": 0.4786,
+        "top3_rate": 0.7643,
+        "top5_rate": 0.8357
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 72,
+        "top3": 113,
+        "top5": 123,
+        "top1_rate": 0.48,
+        "top3_rate": 0.7533,
+        "top5_rate": 0.82
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 78,
+        "top3": 120,
+        "top5": 131,
+        "top1_rate": 0.4875,
+        "top3_rate": 0.75,
+        "top5_rate": 0.8187
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 84,
+        "top3": 129,
+        "top5": 141,
+        "top1_rate": 0.4941,
+        "top3_rate": 0.7588,
+        "top5_rate": 0.8294
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 89,
+        "top3": 137,
+        "top5": 150,
+        "top1_rate": 0.4944,
+        "top3_rate": 0.7611,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 95,
+        "top3": 145,
+        "top5": 158,
+        "top1_rate": 0.5,
+        "top3_rate": 0.7632,
+        "top5_rate": 0.8316
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 100,
+        "top3": 153,
+        "top5": 167,
+        "top1_rate": 0.5,
+        "top3_rate": 0.765,
+        "top5_rate": 0.835
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 106,
+        "top3": 161,
+        "top5": 175,
+        "top1_rate": 0.5048,
+        "top3_rate": 0.7667,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 111,
+        "top3": 169,
+        "top5": 184,
+        "top1_rate": 0.5045,
+        "top3_rate": 0.7682,
+        "top5_rate": 0.8364
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 117,
+        "top3": 177,
+        "top5": 193,
+        "top1_rate": 0.5087,
+        "top3_rate": 0.7696,
+        "top5_rate": 0.8391
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 122,
+        "top3": 185,
+        "top5": 201,
+        "top1_rate": 0.5083,
+        "top3_rate": 0.7708,
+        "top5_rate": 0.8375
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 128,
+        "top3": 193,
+        "top5": 210,
+        "top1_rate": 0.512,
+        "top3_rate": 0.772,
+        "top5_rate": 0.84
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 133,
+        "top3": 201,
+        "top5": 218,
+        "top1_rate": 0.5115,
+        "top3_rate": 0.7731,
+        "top5_rate": 0.8385
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 139,
+        "top3": 209,
+        "top5": 227,
+        "top1_rate": 0.5148,
+        "top3_rate": 0.7741,
+        "top5_rate": 0.8407
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 144,
+        "top3": 217,
+        "top5": 236,
+        "top1_rate": 0.5143,
+        "top3_rate": 0.775,
+        "top5_rate": 0.8429
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 150,
+        "top3": 225,
+        "top5": 244,
+        "top1_rate": 0.5172,
+        "top3_rate": 0.7759,
+        "top5_rate": 0.8414
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 155,
+        "top3": 233,
+        "top5": 253,
+        "top1_rate": 0.5167,
+        "top3_rate": 0.7767,
+        "top5_rate": 0.8433
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 162,
+        "top3": 242,
+        "top5": 261,
+        "top1_rate": 0.5226,
+        "top3_rate": 0.7806,
+        "top5_rate": 0.8419
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 166,
+        "top3": 249,
+        "top5": 270,
+        "top1_rate": 0.522,
+        "top3_rate": 0.783,
+        "top5_rate": 0.8491
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 166,
+      "top3": 249,
+      "top5": 270,
+      "top1_rate": 0.522,
+      "top3_rate": 0.783,
+      "top5_rate": 0.8491
+    }
+  },
+  {
+    "name": "alpha_jaccard",
+    "label": "alpha Jaccard-based (1-max_jaccard)",
+    "description": "Jaccard: alpha = 1 - max_jaccard(features, history)",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 4,
+        "top3": 9,
+        "top5": 9,
+        "top1_rate": 0.4,
+        "top3_rate": 0.9,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 16,
+        "top5": 17,
+        "top1_rate": 0.5,
+        "top3_rate": 0.8,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 11,
+        "top3": 22,
+        "top5": 26,
+        "top1_rate": 0.3667,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8667
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 16,
+        "top3": 29,
+        "top5": 34,
+        "top1_rate": 0.4,
+        "top3_rate": 0.725,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 19,
+        "top3": 37,
+        "top5": 44,
+        "top1_rate": 0.38,
+        "top3_rate": 0.74,
+        "top5_rate": 0.88
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 22,
+        "top3": 40,
+        "top5": 48,
+        "top1_rate": 0.3667,
+        "top3_rate": 0.6667,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 29,
+        "top3": 50,
+        "top5": 58,
+        "top1_rate": 0.4143,
+        "top3_rate": 0.7143,
+        "top5_rate": 0.8286
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 35,
+        "top3": 59,
+        "top5": 67,
+        "top1_rate": 0.4375,
+        "top3_rate": 0.7375,
+        "top5_rate": 0.8375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 40,
+        "top3": 66,
+        "top5": 74,
+        "top1_rate": 0.4444,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8222
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 43,
+        "top3": 71,
+        "top5": 81,
+        "top1_rate": 0.43,
+        "top3_rate": 0.71,
+        "top5_rate": 0.81
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 47,
+        "top3": 79,
+        "top5": 90,
+        "top1_rate": 0.4273,
+        "top3_rate": 0.7182,
+        "top5_rate": 0.8182
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 50,
+        "top3": 85,
+        "top5": 96,
+        "top1_rate": 0.4167,
+        "top3_rate": 0.7083,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 55,
+        "top3": 93,
+        "top5": 105,
+        "top1_rate": 0.4231,
+        "top3_rate": 0.7154,
+        "top5_rate": 0.8077
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 60,
+        "top3": 102,
+        "top5": 114,
+        "top1_rate": 0.4286,
+        "top3_rate": 0.7286,
+        "top5_rate": 0.8143
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 64,
+        "top3": 107,
+        "top5": 120,
+        "top1_rate": 0.4267,
+        "top3_rate": 0.7133,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 71,
+        "top3": 114,
+        "top5": 128,
+        "top1_rate": 0.4437,
+        "top3_rate": 0.7125,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 75,
+        "top3": 122,
+        "top5": 138,
+        "top1_rate": 0.4412,
+        "top3_rate": 0.7176,
+        "top5_rate": 0.8118
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 78,
+        "top3": 128,
+        "top5": 145,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7111,
+        "top5_rate": 0.8056
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 82,
+        "top3": 133,
+        "top5": 151,
+        "top1_rate": 0.4316,
+        "top3_rate": 0.7,
+        "top5_rate": 0.7947
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 89,
+        "top3": 142,
+        "top5": 160,
+        "top1_rate": 0.445,
+        "top3_rate": 0.71,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 92,
+        "top3": 150,
+        "top5": 168,
+        "top1_rate": 0.4381,
+        "top3_rate": 0.7143,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 96,
+        "top3": 158,
+        "top5": 177,
+        "top1_rate": 0.4364,
+        "top3_rate": 0.7182,
+        "top5_rate": 0.8045
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 101,
+        "top3": 166,
+        "top5": 185,
+        "top1_rate": 0.4391,
+        "top3_rate": 0.7217,
+        "top5_rate": 0.8043
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 107,
+        "top3": 174,
+        "top5": 193,
+        "top1_rate": 0.4458,
+        "top3_rate": 0.725,
+        "top5_rate": 0.8042
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 112,
+        "top3": 182,
+        "top5": 201,
+        "top1_rate": 0.448,
+        "top3_rate": 0.728,
+        "top5_rate": 0.804
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 115,
+        "top3": 190,
+        "top5": 209,
+        "top1_rate": 0.4423,
+        "top3_rate": 0.7308,
+        "top5_rate": 0.8038
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 121,
+        "top3": 197,
+        "top5": 216,
+        "top1_rate": 0.4481,
+        "top3_rate": 0.7296,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 127,
+        "top3": 205,
+        "top5": 224,
+        "top1_rate": 0.4536,
+        "top3_rate": 0.7321,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 135,
+        "top3": 214,
+        "top5": 233,
+        "top1_rate": 0.4655,
+        "top3_rate": 0.7379,
+        "top5_rate": 0.8034
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 137,
+        "top3": 222,
+        "top5": 243,
+        "top1_rate": 0.4567,
+        "top3_rate": 0.74,
+        "top5_rate": 0.81
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 143,
+        "top3": 231,
+        "top5": 252,
+        "top1_rate": 0.4613,
+        "top3_rate": 0.7452,
+        "top5_rate": 0.8129
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 144,
+        "top3": 236,
+        "top5": 259,
+        "top1_rate": 0.4528,
+        "top3_rate": 0.7421,
+        "top5_rate": 0.8145
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 144,
+      "top3": 236,
+      "top5": 259,
+      "top1_rate": 0.4528,
+      "top3_rate": 0.7421,
+      "top5_rate": 0.8145
+    }
+  },
+  {
+    "name": "alpha_entropy",
+    "label": "alpha Entropy-based (H_norm CBN posterior)",
+    "description": "Entropy: alpha = alpha_min + (alpha_max-alpha_min)*H_norm",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 4,
+        "top3": 8,
+        "top5": 9,
+        "top1_rate": 0.4,
+        "top3_rate": 0.8,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 15,
+        "top5": 17,
+        "top1_rate": 0.5,
+        "top3_rate": 0.75,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 11,
+        "top3": 22,
+        "top5": 26,
+        "top1_rate": 0.3667,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8667
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 16,
+        "top3": 29,
+        "top5": 34,
+        "top1_rate": 0.4,
+        "top3_rate": 0.725,
+        "top5_rate": 0.85
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 20,
+        "top3": 37,
+        "top5": 44,
+        "top1_rate": 0.4,
+        "top3_rate": 0.74,
+        "top5_rate": 0.88
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 23,
+        "top3": 40,
+        "top5": 48,
+        "top1_rate": 0.3833,
+        "top3_rate": 0.6667,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 30,
+        "top3": 50,
+        "top5": 58,
+        "top1_rate": 0.4286,
+        "top3_rate": 0.7143,
+        "top5_rate": 0.8286
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 35,
+        "top3": 58,
+        "top5": 67,
+        "top1_rate": 0.4375,
+        "top3_rate": 0.725,
+        "top5_rate": 0.8375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 40,
+        "top3": 65,
+        "top5": 74,
+        "top1_rate": 0.4444,
+        "top3_rate": 0.7222,
+        "top5_rate": 0.8222
+      },
+      {
+        "step": 100,
+        "evaluated": 100,
+        "top1": 44,
+        "top3": 71,
+        "top5": 81,
+        "top1_rate": 0.44,
+        "top3_rate": 0.71,
+        "top5_rate": 0.81
+      },
+      {
+        "step": 110,
+        "evaluated": 110,
+        "top1": 48,
+        "top3": 79,
+        "top5": 89,
+        "top1_rate": 0.4364,
+        "top3_rate": 0.7182,
+        "top5_rate": 0.8091
+      },
+      {
+        "step": 120,
+        "evaluated": 120,
+        "top1": 52,
+        "top3": 85,
+        "top5": 95,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7083,
+        "top5_rate": 0.7917
+      },
+      {
+        "step": 130,
+        "evaluated": 130,
+        "top1": 56,
+        "top3": 94,
+        "top5": 105,
+        "top1_rate": 0.4308,
+        "top3_rate": 0.7231,
+        "top5_rate": 0.8077
+      },
+      {
+        "step": 140,
+        "evaluated": 140,
+        "top1": 61,
+        "top3": 102,
+        "top5": 114,
+        "top1_rate": 0.4357,
+        "top3_rate": 0.7286,
+        "top5_rate": 0.8143
+      },
+      {
+        "step": 150,
+        "evaluated": 150,
+        "top1": 65,
+        "top3": 107,
+        "top5": 120,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7133,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 160,
+        "evaluated": 160,
+        "top1": 71,
+        "top3": 114,
+        "top5": 128,
+        "top1_rate": 0.4437,
+        "top3_rate": 0.7125,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 170,
+        "evaluated": 170,
+        "top1": 75,
+        "top3": 123,
+        "top5": 138,
+        "top1_rate": 0.4412,
+        "top3_rate": 0.7235,
+        "top5_rate": 0.8118
+      },
+      {
+        "step": 180,
+        "evaluated": 180,
+        "top1": 78,
+        "top3": 129,
+        "top5": 145,
+        "top1_rate": 0.4333,
+        "top3_rate": 0.7167,
+        "top5_rate": 0.8056
+      },
+      {
+        "step": 190,
+        "evaluated": 190,
+        "top1": 81,
+        "top3": 134,
+        "top5": 152,
+        "top1_rate": 0.4263,
+        "top3_rate": 0.7053,
+        "top5_rate": 0.8
+      },
+      {
+        "step": 200,
+        "evaluated": 200,
+        "top1": 88,
+        "top3": 143,
+        "top5": 161,
+        "top1_rate": 0.44,
+        "top3_rate": 0.715,
+        "top5_rate": 0.805
+      },
+      {
+        "step": 210,
+        "evaluated": 210,
+        "top1": 92,
+        "top3": 151,
+        "top5": 169,
+        "top1_rate": 0.4381,
+        "top3_rate": 0.719,
+        "top5_rate": 0.8048
+      },
+      {
+        "step": 220,
+        "evaluated": 220,
+        "top1": 96,
+        "top3": 159,
+        "top5": 178,
+        "top1_rate": 0.4364,
+        "top3_rate": 0.7227,
+        "top5_rate": 0.8091
+      },
+      {
+        "step": 230,
+        "evaluated": 230,
+        "top1": 100,
+        "top3": 167,
+        "top5": 186,
+        "top1_rate": 0.4348,
+        "top3_rate": 0.7261,
+        "top5_rate": 0.8087
+      },
+      {
+        "step": 240,
+        "evaluated": 240,
+        "top1": 106,
+        "top3": 175,
+        "top5": 194,
+        "top1_rate": 0.4417,
+        "top3_rate": 0.7292,
+        "top5_rate": 0.8083
+      },
+      {
+        "step": 250,
+        "evaluated": 250,
+        "top1": 111,
+        "top3": 183,
+        "top5": 202,
+        "top1_rate": 0.444,
+        "top3_rate": 0.732,
+        "top5_rate": 0.808
+      },
+      {
+        "step": 260,
+        "evaluated": 260,
+        "top1": 114,
+        "top3": 191,
+        "top5": 210,
+        "top1_rate": 0.4385,
+        "top3_rate": 0.7346,
+        "top5_rate": 0.8077
+      },
+      {
+        "step": 270,
+        "evaluated": 270,
+        "top1": 120,
+        "top3": 198,
+        "top5": 217,
+        "top1_rate": 0.4444,
+        "top3_rate": 0.7333,
+        "top5_rate": 0.8037
+      },
+      {
+        "step": 280,
+        "evaluated": 280,
+        "top1": 125,
+        "top3": 206,
+        "top5": 225,
+        "top1_rate": 0.4464,
+        "top3_rate": 0.7357,
+        "top5_rate": 0.8036
+      },
+      {
+        "step": 290,
+        "evaluated": 290,
+        "top1": 133,
+        "top3": 215,
+        "top5": 234,
+        "top1_rate": 0.4586,
+        "top3_rate": 0.7414,
+        "top5_rate": 0.8069
+      },
+      {
+        "step": 300,
+        "evaluated": 300,
+        "top1": 135,
+        "top3": 223,
+        "top5": 244,
+        "top1_rate": 0.45,
+        "top3_rate": 0.7433,
+        "top5_rate": 0.8133
+      },
+      {
+        "step": 310,
+        "evaluated": 310,
+        "top1": 141,
+        "top3": 232,
+        "top5": 253,
+        "top1_rate": 0.4548,
+        "top3_rate": 0.7484,
+        "top5_rate": 0.8161
+      },
+      {
+        "step": 318,
+        "evaluated": 318,
+        "top1": 143,
+        "top3": 238,
+        "top5": 260,
+        "top1_rate": 0.4497,
+        "top3_rate": 0.7484,
+        "top5_rate": 0.8176
+      }
+    ],
+    "final": {
+      "step": 318,
+      "evaluated": 318,
+      "top1": 143,
+      "top3": 238,
+      "top5": 260,
+      "top1_rate": 0.4497,
+      "top3_rate": 0.7484,
+      "top5_rate": 0.8176
+    }
+  }
+]

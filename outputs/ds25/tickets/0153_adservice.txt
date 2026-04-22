@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm latency
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4026
+  #2  productcatalogservice               fused_score=0.2592
+  #3  adservice                           fused_score=0.1666
+  #4  frontend                            fused_score=0.1642
+  #5  paymentservice                      fused_score=0.1328
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio']  (CF_raw=6.9749)
+    productcatalogservice               ['pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']  (CF_raw=6.4239)
+    adservice                           ['response']  (CF_raw=0.1975)
+    frontend                            ['rrt']  (CF_raw=3.5009)
+    paymentservice                      ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']  (CF_raw=2.7671)
+  Other anomalous entities:
+    [pod]     shippingservice-2               ['pod_network_receive_bytes', 'pod_network_receive_packets']
+    [pod]     productcatalogservice-2         ['pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     paymentservice-2                ['pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     paymentservice-0                ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     frontend-2                      ['rrt']
+    [pod]     frontend-1                      ['rrt']
+    [pod]     frontend-0                      ['rrt']
+    [pod]     cartservice-1                   ['pod_network_transmit_bytes']
+    [pod]     adservice-0                     ['response']
+    [pod]     checkoutservice-2               ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

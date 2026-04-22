@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: memory stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  auth                                fused_score=0.3640
+  #2  travel                              fused_score=0.2712
+  #3  route                               fused_score=0.2583
+  #4  order                               fused_score=0.1820
+  #5  train                               fused_score=0.1541
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    auth                                ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+    travel                              ['latency-50', 'latency-90']  (CF_raw=0.6000)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+    order                               ['latency-90']  (CF_raw=0.3000)
+    train                               (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] admin-order                     ['mem']
+    [service] frontend                        ['latency-90']
+    [service] assurance                       ['cpu', 'mem']
+    [service] station-food                    ['cpu']
+    [service] food                            ['latency-90']
+    [service] contacts                        ['mem']
+    [service] inside-payment                  ['latency-90']
+    [service] consign                         ['mem']
+    [service] admin-travel                    ['latency-50', 'latency-90']
+    [service] admin-basic-info                ['mem']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

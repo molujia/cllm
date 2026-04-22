@@ -1,0 +1,30 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod failure
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3400
+  #2  emailservice                        fused_score=0.2830
+  #3  paymentservice                      fused_score=0.2788
+  #4  checkoutservice                     fused_score=0.1247
+  #5  tidb-tikv                           fused_score=0.0922
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_network_receive_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']  (CF_raw=2.2865)
+    emailservice                        ['rrt']  (CF_raw=4.9497)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=4.9497)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     emailservice-1                  ['rrt']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes']
+    [pod]     adservice-0                     ['pod_network_receive_bytes', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

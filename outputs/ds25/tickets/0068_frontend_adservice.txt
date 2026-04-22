@@ -1,0 +1,33 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  cartservice                         fused_score=0.2895
+  #2  adservice                           fused_score=0.2764
+  #3  checkoutservice                     fused_score=0.1696
+  #4  tidb-tikv                           fused_score=0.1482
+  #5  emailservice                        fused_score=0.0878
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    cartservice                         ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_cpu_usage']  (CF_raw=11.7799)
+    adservice                           ['pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'response']  (CF_raw=6.4306)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    tidb-tikv                           ['raft_apply_wait']  (CF_raw=0.3000)
+    emailservice                        ['request', 'response', 'rrt']  (CF_raw=3.7846)
+  Other anomalous entities:
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes', 'response']
+    [pod]     emailservice-2                  ['request', 'response', 'rrt']
+    [pod]     cartservice-2                   ['client_error', 'client_error_ratio', 'error', 'error_ratio']
+    [pod]     cartservice-1                   ['pod_cpu_usage']
+    [pod]     adservice-1                     ['response']
+    [pod]     adservice-0                     ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets']
+    [pod]     tidb-tikv                       ['raft_apply_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

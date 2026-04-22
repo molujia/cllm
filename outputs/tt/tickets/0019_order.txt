@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: packet loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  order                               fused_score=0.7224
+  #2  frontend                            fused_score=0.6408
+  #3  train                               fused_score=0.1836
+  #4  inside-payment                      fused_score=0.1703
+  #5  security                            fused_score=0.1703
+       [alpha=0.698 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    order                               ['error', 'latency-50', 'latency-90']  (CF_raw=3.6853)
+    frontend                            ['error', 'latency-90']  (CF_raw=3.3853)
+    train                               ['mem']  (CF_raw=0.3000)
+    inside-payment                      ['cpu', 'latency-50', 'latency-90']  (CF_raw=0.9000)
+    security                            ['latency-50', 'latency-90', 'mem']  (CF_raw=0.9000)
+  Other anomalous entities:
+    [service] ticket-office                   ['cpu']
+    [service] avatar                          ['mem']
+    [service] consign-price                   ['latency-50', 'mem']
+    [service] voucher                         ['mem']
+    [service] admin-route                     ['mem']
+    [service] contacts                        ['mem']
+    [service] consign                         ['mem']
+    [service] payment                         ['mem', 'workload']
+    [service] preserve                        ['latency-50', 'latency-90']
+    [service] seat                            ['latency-90']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

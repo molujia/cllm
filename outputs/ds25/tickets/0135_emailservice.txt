@@ -1,0 +1,28 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : pod fault   |   Fault type: pod failure
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.2686
+  #2  shippingservice                     fused_score=0.2632
+  #3  currencyservice                     fused_score=0.1529
+  #4  tidb-tikv                           fused_score=0.1471
+  #5  checkoutservice                     fused_score=0.1348
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['rrt', 'rrt_max']  (CF_raw=9.6977)
+    currencyservice                     ['request', 'response', 'rrt']  (CF_raw=4.8106)
+    tidb-tikv                           ['io_util']  (CF_raw=0.3000)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     currencyservice-2               ['rrt']
+    [pod]     tidb-tikv                       ['io_util']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

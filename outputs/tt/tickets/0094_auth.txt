@@ -1,0 +1,42 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network   |   Fault type: packet loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  auth                                fused_score=0.4327
+  #2  consign-price                       fused_score=0.2296
+  #3  route                               fused_score=0.1853
+  #4  travel                              fused_score=0.1664
+  #5  train                               fused_score=0.1244
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    auth                                ['latency-50', 'mem']  (CF_raw=0.6000)
+    consign-price                       ['cpu', 'latency-90']  (CF_raw=0.6000)
+    route                               (no anomalous metrics)  (CF_raw=0.0000)
+    travel                              (no anomalous metrics)  (CF_raw=0.0000)
+    train                               (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] admin-order                     ['cpu']
+    [service] admin-route                     ['cpu']
+    [service] verification-code               ['cpu']
+    [service] user                            ['cpu']
+    [service] contacts                        ['cpu']
+    [service] notification                    ['cpu']
+    [service] route-plan                      ['cpu']
+    [service] admin-user                      ['cpu']
+    [service] payment                         ['cpu']
+    [service] preserve                        ['cpu']
+    [service] security                        ['cpu']
+    [service] seat                            ['cpu']
+    [service] cancel                          ['cpu']
+    [service] rebook                          ['cpu']
+    [service] admin-travel                    ['mem']
+    [service] admin-basic-info                ['cpu']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

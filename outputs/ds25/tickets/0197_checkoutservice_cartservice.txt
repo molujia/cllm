@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4047
+  #2  cartservice                         fused_score=0.2221
+  #3  frontend                            fused_score=0.2126
+  #4  adservice                           fused_score=0.1804
+  #5  paymentservice                      fused_score=0.1296
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=8.3328)
+    cartservice                         ['rrt', 'rrt_max']  (CF_raw=5.4592)
+    frontend                            ['response', 'rrt_max', 'timeout']  (CF_raw=5.0287)
+    adservice                           ['pod_memory_working_set_bytes']  (CF_raw=2.6866)
+    paymentservice                      ['rrt']  (CF_raw=2.6866)
+  Other anomalous entities:
+    [service] currencyservice                 ['request', 'response']
+    [pod]     checkoutservice-2               ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']
+    [pod]     cartservice-0                   ['rrt_max']
+    [pod]     productcatalogservice-1         ['rrt']
+    [pod]     paymentservice-1                ['rrt']
+    [pod]     frontend-0                      ['response', 'rrt_max', 'timeout']
+    [pod]     currencyservice-1               ['rrt_max']
+    [pod]     checkoutservice-0               ['rrt', 'rrt_max']
+    [pod]     cartservice-2                   ['rrt']
+    [pod]     adservice-2                     ['pod_memory_working_set_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,32 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : io fault   |   Fault type: io fault
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  tidb-tikv                           fused_score=0.4042
+  #2  paymentservice                      fused_score=0.2285
+  #3  checkoutservice                     fused_score=0.2119
+  #4  frontend                            fused_score=0.2025
+  #5  shippingservice                     fused_score=0.1902
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    tidb-tikv                           ['cpu_usage', 'raft_apply_wait']  (CF_raw=4.6868)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=3.4480)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            ['pod_memory_working_set_bytes']  (CF_raw=3.4480)
+    shippingservice                     ['rrt']  (CF_raw=3.4480)
+  Other anomalous entities:
+    [pod]     frontend-0                      ['pod_memory_working_set_bytes']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes']
+    [pod]     recommendationservice-0         ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-0               ['rrt']
+    [pod]     tidb-tidb                       ['duration_99th', 'duration_avg']
+    [pod]     tidb-tikv                       ['cpu_usage', 'raft_apply_wait']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

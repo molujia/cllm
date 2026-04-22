@@ -1,0 +1,28 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm gc
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3833
+  #2  currencyservice                     fused_score=0.2572
+  #3  adservice                           fused_score=0.1648
+  #4  paymentservice                      fused_score=0.0784
+  #5  shippingservice                     fused_score=0.0759
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['client_error', 'error']  (CF_raw=4.9226)
+    currencyservice                     ['rrt_max']  (CF_raw=5.4635)
+    adservice                           (no anomalous metrics)  (CF_raw=0.0000)
+    paymentservice                      (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['request', 'response']  (CF_raw=0.4539)
+  Other anomalous entities:
+    [pod]     recommendationservice-0         ['pod_network_transmit_bytes']
+    [pod]     checkoutservice-2               ['client_error', 'error']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

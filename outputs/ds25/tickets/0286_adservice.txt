@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm exception
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  currencyservice                     fused_score=0.2846
+  #2  adservice                           fused_score=0.1925
+  #3  paymentservice                      fused_score=0.1675
+  #4  checkoutservice                     fused_score=0.1566
+  #5  frontend                            fused_score=0.0977
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    currencyservice                     ['rrt', 'rrt_max']  (CF_raw=8.8390)
+    adservice                           ['pod_network_receive_packets']  (CF_raw=0.9700)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=4.0761)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    frontend                            ['pod_network_receive_bytes', 'pod_network_receive_packets']  (CF_raw=1.5058)
+  Other anomalous entities:
+    [pod]     currencyservice-2               ['rrt', 'rrt_max']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     frontend-0                      ['pod_network_receive_bytes', 'pod_network_receive_packets']
+    [pod]     adservice-0                     ['pod_network_receive_packets']
+    [pod]     productcatalogservice-0         ['pod_network_receive_bytes']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

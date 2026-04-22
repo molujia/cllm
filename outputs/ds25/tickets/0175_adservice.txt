@@ -1,0 +1,32 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : misconfiguration   |   Fault type: target port misconfig
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.4528
+  #2  checkoutservice                     fused_score=0.1587
+  #3  tidb-tikv                           fused_score=0.1093
+  #4  productcatalogservice               fused_score=0.1068
+  #5  frontend                            fused_score=0.0760
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']  (CF_raw=12.8667)
+    checkoutservice                     ['client_error']  (CF_raw=2.0429)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+    productcatalogservice               ['pod_memory_working_set_bytes']  (CF_raw=3.6634)
+    frontend                            ['request', 'response']  (CF_raw=0.4007)
+  Other anomalous entities:
+    [service] shippingservice                 ['request', 'response']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']
+    [pod]     cartservice-0                   ['pod_network_transmit_bytes']
+    [pod]     checkoutservice-1               ['client_error']
+    [pod]     productcatalogservice-0         ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-0               ['request', 'response']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

@@ -1,0 +1,43 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : dns fault   |   Fault type: dns error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.3979
+  #2  shippingservice                     fused_score=0.2466
+  #3  frontend                            fused_score=0.2143
+  #4  cartservice                         fused_score=0.2099
+  #5  adservice                           fused_score=0.1523
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['error', 'error_ratio', 'pod_cpu_usage', 'request', 'response', 'server_error', 'server_error_ratio']  (CF_raw=9.3640)
+    shippingservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=8.2561)
+    frontend                            ['error', 'rrt_max', 'server_error']  (CF_raw=5.4401)
+    cartservice                         ['client_error', 'error', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=5.4553)
+    adservice                           ['pod_memory_working_set_bytes']  (CF_raw=2.6706)
+  Other anomalous entities:
+    [service] emailservice                    ['request', 'response']
+    [service] paymentservice                  ['request', 'response']
+    [pod]     adservice-1                     ['pod_memory_working_set_bytes']
+    [pod]     cartservice-0                   ['client_error', 'error', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     cartservice-2                   ['pod_network_receive_packets', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     checkoutservice-2               ['error', 'error_ratio', 'pod_cpu_usage', 'request', 'response', 'server_error', 'server_error_ratio']
+    [pod]     currencyservice-1               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     emailservice-0                  ['request', 'response']
+    [pod]     emailservice-1                  ['pod_network_transmit_bytes', 'request', 'response']
+    [pod]     frontend-0                      ['error', 'server_error']
+    [pod]     frontend-1                      ['error', 'rrt_max', 'server_error']
+    [pod]     frontend-2                      ['error', 'rrt_max', 'server_error']
+    [pod]     paymentservice-0                ['request', 'response']
+    [pod]     paymentservice-2                ['request', 'response']
+    [pod]     productcatalogservice-0         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'request', 'response']
+    [pod]     redis-cart-0                    ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets']
+    [pod]     shippingservice-0               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

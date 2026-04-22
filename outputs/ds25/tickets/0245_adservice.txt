@@ -1,0 +1,36 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm cpu
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.5287
+  #2  cartservice                         fused_score=0.1766
+  #3  emailservice                        fused_score=0.1714
+  #4  productcatalogservice               fused_score=0.0932
+  #5  checkoutservice                     fused_score=0.0851
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'rrt', 'rrt_max']  (CF_raw=9.9272)
+    cartservice                         ['client_error', 'error', 'timeout']  (CF_raw=5.2027)
+    emailservice                        ['rrt', 'rrt_max']  (CF_raw=5.9140)
+    productcatalogservice               ['rrt_max']  (CF_raw=2.8941)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [service] redis-cart                      ['timeout']
+    [pod]     emailservice-0                  ['rrt', 'rrt_max']
+    [pod]     cartservice-1                   ['timeout']
+    [pod]     cartservice-0                   ['client_error', 'error']
+    [pod]     adservice-2                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     productcatalogservice-2         ['rrt_max']
+    [pod]     adservice-1                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     redis-cart-0                    ['timeout']
+    [pod]     tidb-tidb                       ['duration_99th']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

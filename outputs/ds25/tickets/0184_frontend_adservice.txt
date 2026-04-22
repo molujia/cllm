@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network loss
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3567
+  #2  paymentservice                      fused_score=0.2994
+  #3  checkoutservice                     fused_score=0.1378
+  #4  shippingservice                     fused_score=0.0989
+  #5  tidb-tikv                           fused_score=0.0556
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['rrt']  (CF_raw=3.5064)
+    paymentservice                      ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=11.6703)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['rrt_max']  (CF_raw=3.5064)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     currencyservice-0               ['request', 'response']
+    [pod]     frontend-1                      ['request', 'response']
+    [pod]     paymentservice-0                ['rrt', 'rrt_max']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     shippingservice-1               ['rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

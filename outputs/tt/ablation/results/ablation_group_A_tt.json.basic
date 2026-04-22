@@ -1,0 +1,724 @@
+[
+  {
+    "name": "alpha_fixed_1.0",
+    "label": "α=1.0 (CF only)",
+    "description": "CounterfactualCBN ",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 7,
+        "top3": 10,
+        "top5": 10,
+        "top1_rate": 0.7,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 12,
+        "top3": 18,
+        "top5": 20,
+        "top1_rate": 0.6,
+        "top3_rate": 0.9,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 17,
+        "top3": 26,
+        "top5": 30,
+        "top1_rate": 0.5667,
+        "top3_rate": 0.8667,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 25,
+        "top3": 35,
+        "top5": 40,
+        "top1_rate": 0.625,
+        "top3_rate": 0.875,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 30,
+        "top3": 43,
+        "top5": 49,
+        "top1_rate": 0.6,
+        "top3_rate": 0.86,
+        "top5_rate": 0.98
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 35,
+        "top3": 51,
+        "top5": 58,
+        "top1_rate": 0.5833,
+        "top3_rate": 0.85,
+        "top5_rate": 0.9667
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 40,
+        "top3": 59,
+        "top5": 66,
+        "top1_rate": 0.5714,
+        "top3_rate": 0.8429,
+        "top5_rate": 0.9429
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 41,
+        "top3": 66,
+        "top5": 75,
+        "top1_rate": 0.5125,
+        "top3_rate": 0.825,
+        "top5_rate": 0.9375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 45,
+        "top3": 73,
+        "top5": 84,
+        "top1_rate": 0.5,
+        "top3_rate": 0.8111,
+        "top5_rate": 0.9333
+      },
+      {
+        "step": 96,
+        "evaluated": 96,
+        "top1": 48,
+        "top3": 78,
+        "top5": 89,
+        "top1_rate": 0.5,
+        "top3_rate": 0.8125,
+        "top5_rate": 0.9271
+      }
+    ],
+    "final": {
+      "step": 96,
+      "evaluated": 96,
+      "top1": 48,
+      "top3": 78,
+      "top5": 89,
+      "top1_rate": 0.5,
+      "top3_rate": 0.8125,
+      "top5_rate": 0.9271
+    }
+  },
+  {
+    "name": "alpha_fixed_0.5",
+    "label": "α=0.5 (static mix)",
+    "description": "α=0.5 ",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 6,
+        "top3": 9,
+        "top5": 10,
+        "top1_rate": 0.6,
+        "top3_rate": 0.9,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 11,
+        "top3": 19,
+        "top5": 20,
+        "top1_rate": 0.55,
+        "top3_rate": 0.95,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 17,
+        "top3": 29,
+        "top5": 30,
+        "top1_rate": 0.5667,
+        "top3_rate": 0.9667,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 26,
+        "top3": 39,
+        "top5": 40,
+        "top1_rate": 0.65,
+        "top3_rate": 0.975,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 32,
+        "top3": 47,
+        "top5": 50,
+        "top1_rate": 0.64,
+        "top3_rate": 0.94,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 39,
+        "top3": 56,
+        "top5": 60,
+        "top1_rate": 0.65,
+        "top3_rate": 0.9333,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 44,
+        "top3": 65,
+        "top5": 69,
+        "top1_rate": 0.6286,
+        "top3_rate": 0.9286,
+        "top5_rate": 0.9857
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 46,
+        "top3": 73,
+        "top5": 78,
+        "top1_rate": 0.575,
+        "top3_rate": 0.9125,
+        "top5_rate": 0.975
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 52,
+        "top3": 83,
+        "top5": 88,
+        "top1_rate": 0.5778,
+        "top3_rate": 0.9222,
+        "top5_rate": 0.9778
+      },
+      {
+        "step": 96,
+        "evaluated": 96,
+        "top1": 56,
+        "top3": 88,
+        "top5": 94,
+        "top1_rate": 0.5833,
+        "top3_rate": 0.9167,
+        "top5_rate": 0.9792
+      }
+    ],
+    "final": {
+      "step": 96,
+      "evaluated": 96,
+      "top1": 56,
+      "top3": 88,
+      "top5": 94,
+      "top1_rate": 0.5833,
+      "top3_rate": 0.9167,
+      "top5_rate": 0.9792
+    }
+  },
+  {
+    "name": "alpha_fixed_0.0",
+    "label": "α=0 (CBN only)",
+    "description": "α=0 pure CBN baseline (no CF contribution)",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 1,
+        "top3": 3,
+        "top5": 5,
+        "top1_rate": 0.1,
+        "top3_rate": 0.3,
+        "top5_rate": 0.5
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 4,
+        "top3": 10,
+        "top5": 15,
+        "top1_rate": 0.2,
+        "top3_rate": 0.5,
+        "top5_rate": 0.75
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 7,
+        "top3": 16,
+        "top5": 25,
+        "top1_rate": 0.2333,
+        "top3_rate": 0.5333,
+        "top5_rate": 0.8333
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 8,
+        "top3": 24,
+        "top5": 35,
+        "top1_rate": 0.2,
+        "top3_rate": 0.6,
+        "top5_rate": 0.875
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 10,
+        "top3": 32,
+        "top5": 45,
+        "top1_rate": 0.2,
+        "top3_rate": 0.64,
+        "top5_rate": 0.9
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 14,
+        "top3": 39,
+        "top5": 55,
+        "top1_rate": 0.2333,
+        "top3_rate": 0.65,
+        "top5_rate": 0.9167
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 19,
+        "top3": 47,
+        "top5": 65,
+        "top1_rate": 0.2714,
+        "top3_rate": 0.6714,
+        "top5_rate": 0.9286
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 22,
+        "top3": 55,
+        "top5": 75,
+        "top1_rate": 0.275,
+        "top3_rate": 0.6875,
+        "top5_rate": 0.9375
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 26,
+        "top3": 63,
+        "top5": 85,
+        "top1_rate": 0.2889,
+        "top3_rate": 0.7,
+        "top5_rate": 0.9444
+      },
+      {
+        "step": 96,
+        "evaluated": 96,
+        "top1": 27,
+        "top3": 66,
+        "top5": 91,
+        "top1_rate": 0.2812,
+        "top3_rate": 0.6875,
+        "top5_rate": 0.9479
+      }
+    ],
+    "final": {
+      "step": 96,
+      "evaluated": 96,
+      "top1": 27,
+      "top3": 66,
+      "top5": 91,
+      "top1_rate": 0.2812,
+      "top3_rate": 0.6875,
+      "top5_rate": 0.9479
+    }
+  },
+  {
+    "name": "alpha_dynamic_v4",
+    "label": "α dynamic v4 (1.0→0.20, legacy)",
+    "description": "v4 legacy: exponential decay 1.0->0.20",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 7,
+        "top3": 10,
+        "top5": 10,
+        "top1_rate": 0.7,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 12,
+        "top3": 20,
+        "top5": 20,
+        "top1_rate": 0.6,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 18,
+        "top3": 30,
+        "top5": 30,
+        "top1_rate": 0.6,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 27,
+        "top3": 40,
+        "top5": 40,
+        "top1_rate": 0.675,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 33,
+        "top3": 48,
+        "top5": 50,
+        "top1_rate": 0.66,
+        "top3_rate": 0.96,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 40,
+        "top3": 57,
+        "top5": 60,
+        "top1_rate": 0.6667,
+        "top3_rate": 0.95,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 47,
+        "top3": 66,
+        "top5": 69,
+        "top1_rate": 0.6714,
+        "top3_rate": 0.9429,
+        "top5_rate": 0.9857
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 51,
+        "top3": 75,
+        "top5": 78,
+        "top1_rate": 0.6375,
+        "top3_rate": 0.9375,
+        "top5_rate": 0.975
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 58,
+        "top3": 85,
+        "top5": 88,
+        "top1_rate": 0.6444,
+        "top3_rate": 0.9444,
+        "top5_rate": 0.9778
+      },
+      {
+        "step": 96,
+        "evaluated": 96,
+        "top1": 62,
+        "top3": 90,
+        "top5": 94,
+        "top1_rate": 0.6458,
+        "top3_rate": 0.9375,
+        "top5_rate": 0.9792
+      }
+    ],
+    "final": {
+      "step": 96,
+      "evaluated": 96,
+      "top1": 62,
+      "top3": 90,
+      "top5": 94,
+      "top1_rate": 0.6458,
+      "top3_rate": 0.9375,
+      "top5_rate": 0.9792
+    }
+  },
+  {
+    "name": "alpha_rag",
+    "label": "alpha RAG local-BoW (1-cosine_sim)",
+    "description": "RAG(bow): alpha = 1 - cosine_sim, local BoW encoder",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 3,
+        "top3": 6,
+        "top5": 10,
+        "top1_rate": 0.3,
+        "top3_rate": 0.6,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 10,
+        "top3": 15,
+        "top5": 20,
+        "top1_rate": 0.5,
+        "top3_rate": 0.75,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 16,
+        "top3": 23,
+        "top5": 30,
+        "top1_rate": 0.5333,
+        "top3_rate": 0.7667,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 24,
+        "top3": 33,
+        "top5": 40,
+        "top1_rate": 0.6,
+        "top3_rate": 0.825,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 31,
+        "top3": 41,
+        "top5": 50,
+        "top1_rate": 0.62,
+        "top3_rate": 0.82,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 39,
+        "top3": 51,
+        "top5": 60,
+        "top1_rate": 0.65,
+        "top3_rate": 0.85,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 46,
+        "top3": 61,
+        "top5": 68,
+        "top1_rate": 0.6571,
+        "top3_rate": 0.8714,
+        "top5_rate": 0.9714
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 54,
+        "top3": 71,
+        "top5": 76,
+        "top1_rate": 0.675,
+        "top3_rate": 0.8875,
+        "top5_rate": 0.95
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 61,
+        "top3": 81,
+        "top5": 85,
+        "top1_rate": 0.6778,
+        "top3_rate": 0.9,
+        "top5_rate": 0.9444
+      },
+      {
+        "step": 96,
+        "evaluated": 96,
+        "top1": 68,
+        "top3": 91,
+        "top5": 93,
+        "top1_rate": 0.7083,
+        "top3_rate": 0.9479,
+        "top5_rate": 0.9688
+      }
+    ],
+    "final": {
+      "step": 96,
+      "evaluated": 96,
+      "top1": 68,
+      "top3": 91,
+      "top5": 93,
+      "top1_rate": 0.7083,
+      "top3_rate": 0.9479,
+      "top5_rate": 0.9688
+    }
+  },
+  {
+    "name": "alpha_adaptive_v5",
+    "label": "α adaptive (CLLM v5, default)",
+    "description": "v5 adaptive: bisection search every 30 cases",
+    "snapshots": [
+      {
+        "step": 10,
+        "evaluated": 10,
+        "top1": 7,
+        "top3": 10,
+        "top5": 10,
+        "top1_rate": 0.7,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 20,
+        "evaluated": 20,
+        "top1": 12,
+        "top3": 20,
+        "top5": 20,
+        "top1_rate": 0.6,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 30,
+        "evaluated": 30,
+        "top1": 18,
+        "top3": 30,
+        "top5": 30,
+        "top1_rate": 0.6,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 40,
+        "evaluated": 40,
+        "top1": 26,
+        "top3": 40,
+        "top5": 40,
+        "top1_rate": 0.65,
+        "top3_rate": 1.0,
+        "top5_rate": 1.0
+      },
+      {
+        "step": 50,
+        "evaluated": 50,
+        "top1": 33,
+        "top3": 48,
+        "top5": 49,
+        "top1_rate": 0.66,
+        "top3_rate": 0.96,
+        "top5_rate": 0.98
+      },
+      {
+        "step": 60,
+        "evaluated": 60,
+        "top1": 41,
+        "top3": 58,
+        "top5": 59,
+        "top1_rate": 0.6833,
+        "top3_rate": 0.9667,
+        "top5_rate": 0.9833
+      },
+      {
+        "step": 70,
+        "evaluated": 70,
+        "top1": 49,
+        "top3": 67,
+        "top5": 68,
+        "top1_rate": 0.7,
+        "top3_rate": 0.9571,
+        "top5_rate": 0.9714
+      },
+      {
+        "step": 80,
+        "evaluated": 80,
+        "top1": 54,
+        "top3": 77,
+        "top5": 78,
+        "top1_rate": 0.675,
+        "top3_rate": 0.9625,
+        "top5_rate": 0.975
+      },
+      {
+        "step": 90,
+        "evaluated": 90,
+        "top1": 61,
+        "top3": 87,
+        "top5": 88,
+        "top1_rate": 0.6778,
+        "top3_rate": 0.9667,
+        "top5_rate": 0.9778
+      },
+      {
+        "step": 96,
+        "evaluated": 96,
+        "top1": 65,
+        "top3": 93,
+        "top5": 94,
+        "top1_rate": 0.6771,
+        "top3_rate": 0.9688,
+        "top5_rate": 0.9792
+      }
+    ],
+    "final": {
+      "step": 96,
+      "evaluated": 96,
+      "top1": 65,
+      "top3": 93,
+      "top5": 94,
+      "top1_rate": 0.6771,
+      "top3_rate": 0.9688,
+      "top5_rate": 0.9792
+    },
+    "alpha_log": [
+      {
+        "total": 30,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.9667,
+        "window_size": 30
+      },
+      {
+        "total": 60,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.95,
+        "window_size": 60
+      },
+      {
+        "total": 90,
+        "alpha_optimal": 0.2296,
+        "loo_top1": 0.9167,
+        "window_size": 60
+      }
+    ]
+  }
+]

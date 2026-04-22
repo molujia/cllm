@@ -1,0 +1,35 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm cpu
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.6672
+  #2  currencyservice                     fused_score=0.4819
+  #3  tidb-pd                             fused_score=0.2314
+  #4  paymentservice                      fused_score=0.1969
+  #5  cartservice                         fused_score=0.1633
+       [alpha=0.628 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'rrt', 'rrt_max']  (CF_raw=9.5774)
+    currencyservice                     ['pod_cpu_usage', 'rrt_max']  (CF_raw=6.4795)
+    tidb-pd                             ['cpu_usage']  (CF_raw=3.5218)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=2.8117)
+    cartservice                         ['timeout']  (CF_raw=2.1845)
+  Other anomalous entities:
+    [service] redis-cart                      ['timeout']
+    [pod]     paymentservice-0                ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-2               ['pod_cpu_usage']
+    [pod]     currencyservice-0               ['rrt_max']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     cartservice-2                   ['timeout']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     redis-cart-0                    ['timeout']
+    [pod]     tidb-pd                         ['cpu_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

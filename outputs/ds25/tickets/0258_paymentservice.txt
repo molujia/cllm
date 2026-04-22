@@ -1,0 +1,32 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : stress test   |   Fault type: cpu stress
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.3627
+  #2  paymentservice                      fused_score=0.2931
+  #3  checkoutservice                     fused_score=0.1418
+  #4  shippingservice                     fused_score=0.1382
+  #5  currencyservice                     fused_score=0.1322
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'pod_memory_working_set_bytes']  (CF_raw=8.3251)
+    paymentservice                      ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']  (CF_raw=11.4099)
+    checkoutservice                     (no anomalous metrics)  (CF_raw=0.0000)
+    shippingservice                     ['rrt', 'rrt_max']  (CF_raw=5.4592)
+    currencyservice                     ['pod_memory_working_set_bytes', 'rrt_max']  (CF_raw=5.4592)
+  Other anomalous entities:
+    [pod]     adservice-0                     ['client_error_ratio', 'error_ratio']
+    [pod]     adservice-1                     ['pod_memory_working_set_bytes']
+    [pod]     currencyservice-2               ['pod_memory_working_set_bytes', 'rrt_max']
+    [pod]     paymentservice-2                ['pod_cpu_usage', 'pod_processes', 'rrt', 'rrt_max']
+    [pod]     redis-cart-0                    ['pod_network_transmit_bytes']
+    [pod]     shippingservice-2               ['rrt', 'rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

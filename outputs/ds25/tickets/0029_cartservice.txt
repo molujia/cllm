@@ -1,0 +1,46 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : erroneous change   |   Fault type: code error
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  currencyservice                     fused_score=0.6391
+  #2  frontend                            fused_score=0.6385
+  #3  productcatalogservice               fused_score=0.3214
+  #4  checkoutservice                     fused_score=0.2398
+  #5  recommendationservice               fused_score=0.2222
+       [alpha=0.587 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    currencyservice                     ['pod_cpu_usage', 'pod_memory_working_set_bytes', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt']  (CF_raw=10.8074)
+    frontend                            ['error', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max', 'server_error']  (CF_raw=10.8482)
+    productcatalogservice               ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=5.6554)
+    checkoutservice                     ['request', 'response', 'rrt_max']  (CF_raw=2.7996)
+    recommendationservice               ['pod_cpu_usage', 'pod_network_receive_packets', 'request', 'response']  (CF_raw=4.1008)
+  Other anomalous entities:
+    [service] cartservice                     ['request', 'response']
+    [service] emailservice                    ['request', 'response']
+    [service] redis-cart                      ['request', 'response']
+    [service] shippingservice                 ['request', 'response']
+    [pod]     checkoutservice-2               ['request', 'response', 'rrt_max']
+    [pod]     currencyservice-0               ['pod_cpu_usage', 'pod_memory_working_set_bytes']
+    [pod]     currencyservice-1               ['rrt']
+    [pod]     currencyservice-2               ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     frontend-0                      ['error', 'server_error']
+    [pod]     frontend-1                      ['error', 'pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'server_error']
+    [pod]     frontend-2                      ['error', 'pod_cpu_usage', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max', 'server_error']
+    [pod]     paymentservice-1                ['pod_memory_working_set_bytes']
+    [pod]     productcatalogservice-0         ['pod_cpu_usage', 'request', 'response']
+    [pod]     productcatalogservice-1         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     productcatalogservice-2         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     recommendationservice-0         ['request', 'response']
+    [pod]     recommendationservice-2         ['pod_cpu_usage', 'pod_network_receive_packets', 'request', 'response']
+    [pod]     redis-cart-0                    ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     shippingservice-0               ['request', 'response']
+    [pod]     shippingservice-2               ['rrt_max']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

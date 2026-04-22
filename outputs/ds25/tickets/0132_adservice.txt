@@ -1,0 +1,31 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : jvm fault   |   Fault type: jvm cpu
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  adservice                           fused_score=0.5076
+  #2  checkoutservice                     fused_score=0.3070
+  #3  tidb-pd                             fused_score=0.1586
+  #4  paymentservice                      fused_score=0.1001
+  #5  tidb-tikv                           fused_score=0.0814
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    adservice                           ['pod_cpu_usage', 'rrt', 'rrt_max']  (CF_raw=9.6116)
+    checkoutservice                     ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'response']  (CF_raw=5.9114)
+    tidb-pd                             ['cpu_usage', 'memory_usage']  (CF_raw=6.5008)
+    paymentservice                      ['rrt']  (CF_raw=2.8199)
+    tidb-tikv                           (no anomalous metrics)  (CF_raw=0.0000)
+  Other anomalous entities:
+    [pod]     checkoutservice-2               ['client_error', 'client_error_ratio', 'error', 'error_ratio', 'response']
+    [pod]     paymentservice-1                ['rrt']
+    [pod]     emailservice-2                  ['rrt']
+    [pod]     adservice-0                     ['pod_cpu_usage', 'rrt', 'rrt_max']
+    [pod]     tidb-pd                         ['cpu_usage', 'memory_usage']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================

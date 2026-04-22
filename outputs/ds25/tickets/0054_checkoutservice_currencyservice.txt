@@ -1,0 +1,47 @@
+======================================================================
+  CLLM v5 -- Fault Analysis Ticket
+  Fault category : network attack   |   Fault type: network delay
+======================================================================
+
+[ 1 ]  CF-CBN Root-Cause Ranking  (Counterfactual do-intervention + Bayesian fusion)
+  #1  checkoutservice                     fused_score=0.4803
+  #2  frontend                            fused_score=0.2856
+  #3  currencyservice                     fused_score=0.2023
+  #4  cartservice                         fused_score=0.1201
+  #5  paymentservice                      fused_score=0.1030
+       [alpha=0.230 [adaptive]]
+
+[ 2 ]  Anomaly Evidence  (raw metrics that drove the CF score -- judgement basis)
+  Top candidates:
+    checkoutservice                     ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']  (CF_raw=8.3443)
+    frontend                            ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max', 'timeout']  (CF_raw=11.3223)
+    currencyservice                     ['request', 'response', 'rrt', 'rrt_max']  (CF_raw=5.8388)
+    cartservice                         ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']  (CF_raw=2.7273)
+    paymentservice                      ['pod_memory_working_set_bytes']  (CF_raw=2.6899)
+  Other anomalous entities:
+    [service] redis-cart                      ['request', 'response']
+    [service] recommendationservice           ['request', 'response']
+    [service] productcatalogservice           ['request', 'response']
+    [service] adservice                       ['request', 'response']
+    [pod]     checkoutservice-2               ['pod_memory_working_set_bytes', 'rrt', 'rrt_max']
+    [pod]     cartservice-2                   ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response']
+    [pod]     cartservice-1                   ['pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_packets']
+    [pod]     redis-cart-0                    ['request', 'response']
+    [pod]     frontend-1                      ['pod_cpu_usage', 'pod_network_receive_bytes', 'pod_network_receive_packets', 'pod_network_transmit_bytes', 'pod_network_transmit_packets', 'request', 'response', 'rrt_max', 'timeout']
+    [pod]     currencyservice-1               ['request', 'response', 'rrt', 'rrt_max']
+    [pod]     currencyservice-0               ['request', 'response', 'rrt', 'rrt_max']
+    [pod]     recommendationservice-2         ['request', 'response']
+    [pod]     productcatalogservice-1         ['request', 'response']
+    [pod]     productcatalogservice-0         ['request', 'response']
+    [pod]     paymentservice-2                ['pod_memory_working_set_bytes']
+    [pod]     frontend-2                      ['request', 'response', 'rrt_max', 'timeout']
+    [pod]     frontend-0                      ['rrt_max', 'timeout']
+    [pod]     currencyservice-2               ['rrt', 'rrt_max']
+    [pod]     checkoutservice-0               ['rrt', 'rrt_max']
+    [pod]     adservice-1                     ['request', 'response']
+    [pod]     recommendationservice-1         ['pod_network_receive_packets', 'pod_network_transmit_packets']
+
+----------------------------------------------------------------------
+  ACTION  Confirm or correct Top-1 using the SRE console.
+  If CF-CBN is wrong, trigger Workflow B for post-mortem diagnosis.
+======================================================================
